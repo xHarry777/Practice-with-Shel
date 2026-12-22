@@ -1450,5 +1450,6 @@ html.multi .tab:not(.on) .ic { opacity: .72; }
 :root.sess-on .view .top .quiet-btn { display: none; }
 @media (max-width: 430px) { .view > .top { gap: 1px; } .view > .top .ref { margin: 0 3px; } #v-metro > .top .title { font-size: min(calc(26px * var(--ts)), 7.2vw); } }
 .barcount { margin: 0 4px; } @media (max-width: 385px) { .barcount:not(:empty) + .quiet-btn { display: none; } }
-.sheet .si-c .play-row { display: flex; align-items: center; gap: 8px; margin: 0 -14px; padding: 2px 14px; scroll-padding: 0 14px; }
+.sheet .si-c .play-row { display: flex; scroll-snap-type: none; align-items: center; gap: 8px; margin: 0 -14px; padding: 2px 14px; scroll-padding: 0 14px; }
 .play-row small { flex: none; margin: 0 2px 0 10px; color: var(--muted); font-size: calc(12px * var(--ts)); font-weight: 700; } .play-row small:first-child { margin-left: 0; }
+.round { transition: opacity .15s; } .round.off, .round:disabled { opacity: .3; } .round.off:active { transform: none; }

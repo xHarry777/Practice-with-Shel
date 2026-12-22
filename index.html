@@ -88,9 +88,9 @@
         <div class="row">
           <span class="label">Time signature</span>
           <div class="stepper">
-            <button class="round sm adv-only" id="beatsDown" aria-label="Fewer beats"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 10h10"/></svg></button>
+            <button class="round sm adv-m" id="beatsDown" aria-label="Fewer beats"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 10h10"/></svg></button>
             <button class="ts-btn" id="tsBtn" aria-label="Time signature"></button>
-            <button class="round sm adv-only" id="beatsUp" aria-label="More beats"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 10h10M10 5v10"/></svg></button>
+            <button class="round sm adv-m" id="beatsUp" aria-label="More beats"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 10h10M10 5v10"/></svg></button>
           </div>
         </div>
         <div class="row stack" data-h="rhythm">
@@ -159,7 +159,7 @@
           <span class="label">Add octaves</span>
           <div class="seg" id="octSeg" style="flex:0 1 240px"><button data-v="off">Off</button><button data-v="below">Below</button><button data-v="above">Above</button><button data-v="both">Both</button></div>
         </div>
-        <div class="row adv-only">
+        <div class="row adv-d">
           <span class="label">Tuning</span>
           <div class="seg" id="tuneSeg" style="flex:0 1 240px"><button data-v="pure">Pure</button><button data-v="equal">Equal</button></div>
         </div>
@@ -190,13 +190,23 @@
         <div class="rec-side"><button class="countin" id="recMetroBtn">Click track<b id="recMetroVal">Off</b></button></div>
       </div>
     </div>
+    <div class="tr-row">
+      <button class="card tr-open" id="scOpen"><svg viewBox="0 0 40 26" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1 3h38M1 8h38M1 13h38M1 18h38M1 23h38" opacity=".45"/><g fill="currentColor" stroke="none"><ellipse cx="7" cy="20.5" rx="3" ry="2.2" transform="rotate(-20 7 20.5)"/><ellipse cx="15.5" cy="15.5" rx="3" ry="2.2" transform="rotate(-20 15.5 15.5)"/><ellipse cx="24" cy="10.5" rx="3" ry="2.2" transform="rotate(-20 24 10.5)"/><ellipse cx="32.5" cy="5.5" rx="3" ry="2.2" transform="rotate(-20 32.5 5.5)"/></g></svg><span><b>Scales</b><small>With sheet music</small></span></button>
+      <button class="card tr-open" id="vibOpen"><svg viewBox="0 0 40 26" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M2 13h36" stroke-width="1.3" opacity=".45"/><path d="M2 13c2.2-9 4.4-9 6.6 0s4.4 9 6.6 0 4.4-9 6.6 0 4.4 9 6.6 0 4.4-9 6.6 0" stroke-width="2.4"/></svg><span><b>Vibrato</b><small>Hear it, copy it</small></span></button>
+    </div>
     <div class="rec-list scroll-y" id="recList"></div>
   </section>
+
+  <!-- ================= SCALES ================= -->
+  <section class="view" id="v-scales" aria-hidden="true"></section>
+  <!-- ================= VIBRATO ================= -->
+  <section class="view" id="v-vib" aria-hidden="true"></section>
 
   <!-- ================= JOURNAL ================= -->
   <section class="view" id="v-journal">
     <header class="top">
       <div class="title grow">Journal</div>
+      <button class="icon-btn quiet-btn" data-quiet></button>
       <button class="icon-btn" id="jPlan" aria-label="Plan practice" title="Plan practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg></button>
       <button class="icon-btn" id="jExport" aria-label="Export journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
       <button class="icon-btn" data-settings aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></button>
@@ -242,6 +252,7 @@
 
 <div class="sess-bar" id="sessBar" hidden>
   <button class="sb-go" id="sbGo" aria-label="Go to your practice session"><i class="sb-dot"></i><span>Practicing</span><b id="sbTime">0:00</b></button>
+  <button class="icon-btn quiet-btn" data-quiet></button>
   <button class="sb-fin" id="sbFinish">Finish</button>
 </div>
 <nav class="tabs">
@@ -296,7 +307,12 @@
 <script src="js/dict.js"></script>
 <script src="js/dictaudio.js"></script>
 <script src="js/dictrec.js"></script>
+<script src="js/quiet.js"></script>
 <script src="js/tour.js"></script>
+<script src="js/scaleglyphs.js"></script>
+<script src="js/printglyphs.js"></script>
+<script src="js/scales.js"></script>
+<script src="js/vibrato.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

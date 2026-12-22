@@ -1,0 +1,1 @@
+var APP_LATEST={code:51,v:"5.10.5",url:"https://raw.githubusercontent.com/xHarry777/Tonic/apk/Tonic.apk",size:72720284};

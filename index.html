@@ -33,6 +33,7 @@
     <div class="fill">
       <div class="gauge" id="gauge">
         <canvas id="gaugeCv"></canvas>
+        <div class="shel-at" id="shelT" aria-hidden="true"></div>
         <div class="note idle" id="note"><span id="noteName">A</span><span class="oct" id="noteOct"></span></div>
         <div class="mic-card" id="micCard" hidden>
           <div class="mic-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
@@ -55,8 +56,7 @@
         <div class="dl-mode" id="dlMode" role="group" aria-label="Drone or follow-along tone"><button data-v="drone">Drone</button><button data-v="follow">Follow</button></div>
       </div>
     </div>
-    <div class="trace-row"><div class="shel-t" id="shelT" aria-hidden="true"></div>
-    <div class="trace" data-h="trace"><canvas id="traceCv"></canvas><span class="cap lbl" id="traceLbl">Pitch and volume · last 5 s</span><span class="cap ivl" id="ivl"></span><span class="cap r" id="tolCap"></span></div></div>
+    <div class="trace" data-h="trace"><canvas id="traceCv"></canvas><span class="cap lbl" id="traceLbl">Pitch and volume · last 5 s</span><span class="cap ivl" id="ivl"></span><span class="cap r" id="tolCap"></span></div>
     <div class="strings-wrap" id="stringsWrap" data-h="strings" hidden>
       <div class="strings" id="strings"></div>
       <p class="hint">Tap a string to hear its pitch</p>
@@ -133,7 +133,7 @@
       <div class="wheel" id="wheel">
         <svg id="wheelSvg" viewBox="0 0 300 300" aria-label="Note wheel"></svg>
         <div id="wheelLabels"></div>
-        <button class="wheel-center" id="wheelCenter" aria-label="Play or stop the drone"><span class="wc-name" id="wcName">D</span><span class="wc-q" id="wcQual"></span><span class="wc-play" id="wcPlay">Tap to play</span></button>
+        <button class="wheel-center" id="wheelCenter" aria-label="Play or stop the drone"><span class="shel-at" id="shelD" aria-hidden="true"></span><span class="wc-name" id="wcName">D</span><span class="wc-q" id="wcQual"></span><span class="wc-play" id="wcPlay">Tap to play</span></button>
       </div>
       <div class="pip-only pip-drone"><b id="pipName"></b><span id="pipSub"></span></div>
       <button class="wave" id="waveBtn" data-h="wave" aria-label="Play or stop the drone"><canvas id="waveCv"></canvas><span class="wave-hint" id="waveHint">Tap to play</span></button>
@@ -188,6 +188,7 @@
       <button class="icon-btn" data-settings aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></button>
     </header>
     <div class="rec-panel">
+      <div class="shel-at" id="shelR" aria-hidden="true"></div>
       <div class="rec-wave"><canvas id="recCv"></canvas><span class="cap" id="recCap">Input level</span></div>
       <div class="rec-time" id="recTime">0:00</div>
       <div class="rec-row">

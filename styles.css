@@ -1456,3 +1456,7 @@ html.multi .tab:not(.on) .ic { opacity: .72; }
 .sheet .seg:not(.tall) button { flex: 1 1 auto; }
 @media (max-width: 380px) { .sheet .seg button { padding: 0 3px; } .sheet .seg.tall button { font-size: min(calc(13px * var(--ts)), 3.3vw); } .sheet .seg.tall small { font-size: min(calc(11px * var(--ts)), 3vw); } }
 .si-top > .pick { flex: 0 1 auto; min-width: 0; }
+.one-tab { position: fixed; inset: 0; z-index: 900; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; background: var(--bg); color: var(--text); }
+.one-tab[hidden] { display: none; } .one-tab img { border-radius: 18px; } .one-tab h1 { margin: 6px 0 0; font: 600 calc(26px * var(--ts)) "Fraunces", serif; }
+.one-tab p { margin: 0; max-width: 34ch; color: var(--muted); line-height: 1.5; } .one-tab .primary { margin-top: 8px; min-width: 200px; } .one-tab .one-tab-why { min-height: 3em; color: var(--text); }
+:root.solo-off body > :not(.one-tab) { visibility: hidden !important; }

@@ -1550,3 +1550,4 @@ html.multi .view { --accent: var(--tool); --accent-ink: var(--tool-ink); --accen
 :root.pip #v-metro .beats-wrap { min-height: 0; flex-shrink: 0; } :root.pip #v-metro .beats-wrap.mv-cv { flex-shrink: 1; }
 .st-list { margin-top: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg); } .st-list div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; font-size: calc(14px * var(--ts)); } .st-list div + div { border-top: 1px solid var(--line); } .st-list b { font-weight: 650; white-space: nowrap; }
 #stMsg { margin-bottom: 14px; }
+.sheet-head { top: 19px; }

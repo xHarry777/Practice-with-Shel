@@ -1,0 +1,8 @@
+Tonic
+Copyright (c) 2026 Harry. All rights reserved.
+
+You may use the Tonic app and website for personal practice and teaching. No permission is given to copy,
+modify, redistribute or sell Tonic's code or design without written permission from the owner.
+
+Third-party sounds, recordings, fonts, images and code included with Tonic remain under their own licenses;
+this notice does not change or limit them.

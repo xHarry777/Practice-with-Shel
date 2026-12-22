@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, interactive-widget=resizes-content">
+<title>Tonic</title>
+<meta name="description" content="Tuner, metronome, drone, recorder and practice journal for strings and guitar.">
+<meta name="theme-color" content="#0D0F12">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-48.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+<main>
+
+  <!-- ================= TUNER ================= -->
+  <section class="view" id="v-tuner">
+    <header class="top">
+      <div class="title grow">Tuner</div>
+      <button class="icon-btn pip-btn" data-pip aria-label="Pop out player" title="Pop out player" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="12" y="11" width="7" height="6" rx="1.2" fill="currentColor" stroke="none"/></svg></button>
+      <button class="icon-btn" data-settings aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></button>
+    </header>
+    <div class="tbar">
+      <button class="chip" id="instBtn" aria-label="Choose instrument">
+        <span id="instName">Chromatic</span><span class="sub" id="instSub"></span>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
+      </button>
+      <button class="chip ref" data-settings aria-label="Reference pitch"><span class="lbl">A4</span><b class="refVal">440</b></button>
+    </div>
+    <div class="fill">
+      <div class="gauge" id="gauge">
+        <canvas id="gaugeCv"></canvas>
+        <div class="note idle" id="note"><span id="noteName">A</span><span class="oct" id="noteOct"></span></div>
+        <div class="mic-card" id="micCard" hidden>
+          <div class="mic-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+          <h3 id="micTitle">Microphone is off</h3>
+          <p id="micText">The tuner needs your mic to hear your instrument.</p>
+          <div class="btns">
+            <button class="primary sm" id="micRetry">Turn on mic</button>
+            <button class="secondary sm" id="micSettings" hidden>App settings</button>
+          </div>
+        </div>
+      </div>
+      <div class="readouts">
+        <div><span class="num" id="cents">&ndash;</span><small>cents</small></div>
+        <div class="status" id="status"><i></i><span id="statusText">Play a note</span></div>
+        <div class="hz"><span class="num" id="hz">&ndash;</span><small>Hz</small></div>
+      </div>
+      <div class="dlink" id="dLink" data-h="dlink">
+        <button class="dl-play" id="dlPlay" aria-label="Play the drone"></button>
+        <div class="dl-txt"><b id="dlTitle">Drone</b><span id="dlSub"></span></div>
+        <div class="dl-mode" id="dlMode" role="group" aria-label="Drone or follow-along tone"><button data-v="drone">Drone</button><button data-v="follow">Follow</button></div>
+      </div>
+    </div>
+    <div class="trace" data-h="trace"><canvas id="traceCv"></canvas><span class="cap lbl" id="traceLbl">Pitch and volume · last 5 s</span><span class="cap ivl" id="ivl"></span><span class="cap r" id="tolCap"></span></div>
+    <div class="strings-wrap" id="stringsWrap" data-h="strings" hidden>
+      <div class="strings" id="strings"></div>
+      <p class="hint">Tap a string to hear its pitch</p>
+    </div>
+  </section>
+
+  <!-- ================= METRONOME ================= -->
+  <section class="view" id="v-metro">
+    <header class="top">
+      <div class="title grow">Metronome</div>
+      <div class="barcount" id="barCount"></div>
+      <button class="icon-btn" data-setups aria-label="Setups" title="Setups"></button>
+      <button class="icon-btn stage-btn" data-stage aria-label="Big-screen view" title="Big-screen view (P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M12 16.5V20M8 20h8"/></svg></button>
+      <button class="icon-btn pip-btn" data-pip aria-label="Pop out player" title="Pop out player" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="12" y="11" width="7" height="6" rx="1.2" fill="currentColor" stroke="none"/></svg></button>
+      <button class="icon-btn" data-settings aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></button>
+    </header>
+    <div class="fill">
+      <div class="beats-wrap" id="beatsWrap"><canvas id="ballCv" hidden></canvas><div class="beats" id="beats"></div></div>
+      <p class="beats-hint" data-h="mhint">Tap a beat to change it: accent, downbeat, off</p>
+      <div class="bpm-wrap">
+        <div class="bpm" id="bpm">100</div>
+        <div class="tempo-name" data-h="tname"><span class="nt" id="beatGlyph"></span><span>BPM ·</span><em id="tempoName">Andante</em></div>
+      </div>
+      <div class="bpm-row">
+        <button class="round" id="bpmDown" aria-label="Slower"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 10h10"/></svg></button>
+        <div class="tempo-drag" id="tempoDrag"><input type="range" id="bpmSlider" min="20" max="300" step="1" value="100" aria-label="Tempo"></div>
+        <button class="round" id="bpmUp" aria-label="Faster"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 10h10M10 5v10"/></svg></button>
+      </div>
+      <div class="tmarks" id="tmarks" data-h="tmarks" role="group" aria-label="Tempo presets"></div>
+      <div class="card">
+        <div class="row">
+          <span class="label">Time signature</span>
+          <div class="stepper">
+            <button class="round sm adv-only" id="beatsDown" aria-label="Fewer beats"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 10h10"/></svg></button>
+            <button class="ts-btn" id="tsBtn" aria-label="Time signature"></button>
+            <button class="round sm adv-only" id="beatsUp" aria-label="More beats"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 10h10M10 5v10"/></svg></button>
+          </div>
+        </div>
+        <div class="row stack" data-h="rhythm">
+          <div class="rhead"><span class="label" id="rLabel">Rhythm on each beat</span><button class="mixbtn" id="mixBtn" aria-pressed="false">Hold to mix</button></div>
+          <div class="rbar" id="rbar" hidden></div>
+          <div class="rstrip" id="rstrip"></div>
+        </div>
+        <div class="row sb" id="sb" data-h="builder">
+          <button class="sb-open" id="sbHead" aria-label="Speed builder settings"><span class="label">Speed builder</span><span class="sb-sum" id="sbSum">Set a goal tempo</span></button>
+          <div class="sb-quick" id="sbQuick">
+            <button class="pct" id="pctDown" aria-label="5 percent slower">−5%</button>
+            <button class="pct" id="pctUp" aria-label="5 percent faster">+5%</button>
+          </div>
+          <button class="sb-chev" id="sbMore" aria-label="Speed builder settings"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="secondary tap" id="tapBtn" data-h="tap">Tap tempo</button>
+      <button class="primary" id="metroBtn"></button>
+    </div>
+  </section>
+
+  <!-- ================= DRONE ================= -->
+  <section class="view" id="v-drone">
+    <header class="top">
+      <div class="title grow">Drone</div>
+      <button class="chip ref" data-settings aria-label="Reference pitch"><span class="lbl">A4</span><b class="refVal">440</b></button>
+      <button class="icon-btn" data-setups aria-label="Setups" title="Setups"></button>
+      <button class="icon-btn stage-btn" data-stage aria-label="Big-screen view" title="Big-screen view (P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M12 16.5V20M8 20h8"/></svg></button>
+      <button class="icon-btn pip-btn" data-pip aria-label="Pop out player" title="Pop out player" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="12" y="11" width="7" height="6" rx="1.2" fill="currentColor" stroke="none"/></svg></button>
+      <button class="icon-btn" data-settings aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></button>
+    </header>
+    <div class="fill">
+      <div class="wheel" id="wheel">
+        <svg id="wheelSvg" viewBox="0 0 300 300" aria-label="Note wheel"></svg>
+        <div id="wheelLabels"></div>
+        <button class="wheel-center" id="wheelCenter" aria-label="Play or stop the drone"><span class="wc-name" id="wcName">D</span><span class="wc-q" id="wcQual"></span><span class="wc-play" id="wcPlay">Tap to play</span></button>
+      </div>
+      <div class="pip-only pip-drone"><b id="pipName"></b><span id="pipSub"></span></div>
+      <button class="wave" id="waveBtn" data-h="wave" aria-label="Play or stop the drone"><canvas id="waveCv"></canvas><span class="wave-hint" id="waveHint">Tap to play</span></button>
+      <div class="drone-meta" id="droneMeta" data-h="dmeta"></div>
+      <div class="card drone-card">
+        <div class="row">
+          <span class="label">Chord</span>
+          <div class="chord-ctl"><button class="single" id="singleBtn" aria-pressed="false">Single</button><button class="pick" id="chordBtn"><span id="chordName">Single note</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></button></div>
+        </div>
+        <div class="row bal-only">
+          <span class="label">Balance</span>
+          <button class="pick" id="balBtn"><span id="balName">Even</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></button>
+        </div>
+        <div class="row sec-only">
+          <span class="label">String tone</span>
+          <div class="seg" id="toneSeg" style="flex:0 1 220px"><button data-v="natural">Natural</button><button data-v="steady">Steadier</button></div>
+        </div>
+        <p class="note-s ex sec-only" id="toneHelp"></p>
+        <div class="row sec-hide orch-hide">
+          <span class="label">Octave</span>
+          <div class="stepper">
+            <button class="round sm" id="octDown" aria-label="Octave down"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 10h10"/></svg></button>
+            <span class="val" id="octVal">4</span>
+            <button class="round sm" id="octUp" aria-label="Octave up"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 10h10M10 5v10"/></svg></button>
+          </div>
+        </div>
+        <div class="row sec-hide orch-hide" data-h="doct">
+          <span class="label">Add octaves</span>
+          <div class="seg" id="octSeg" style="flex:0 1 240px"><button data-v="off">Off</button><button data-v="below">Below</button><button data-v="above">Above</button><button data-v="both">Both</button></div>
+        </div>
+        <div class="row adv-only">
+          <span class="label">Tuning</span>
+          <div class="seg" id="tuneSeg" style="flex:0 1 240px"><button data-v="pure">Pure</button><button data-v="equal">Equal</button></div>
+        </div>
+        <div class="row sec-hide">
+          <span class="label">Sound</span>
+          <button class="pick" id="droneSoundBtn"><span id="droneSoundName">Warm</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></button>
+        </div>
+        <div class="row">
+          <span class="label" id="droneVolLbl">Volume</span>
+          <span class="rng" style="--n:.7;--np:70%;flex:0 1 240px"><input type="range" id="droneVol" min="0" max="100" value="70" aria-label="Drone volume"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RECORDER ================= -->
+  <section class="view" id="v-rec">
+    <header class="top">
+      <div class="title grow">Recorder</div>
+      <button class="icon-btn" data-settings aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></button>
+    </header>
+    <div class="rec-panel">
+      <div class="rec-wave"><canvas id="recCv"></canvas><span class="cap" id="recCap">Input level</span></div>
+      <div class="rec-time" id="recTime">0:00</div>
+      <div class="rec-row">
+        <div class="rec-side"><button class="countin" id="countInBtn">Count-in<b id="countInVal">Off</b></button></div>
+        <button class="recbtn" id="recBtn" aria-label="Record"><i></i></button>
+        <div class="rec-side"><button class="countin" id="recMetroBtn">Click track<b id="recMetroVal">Off</b></button></div>
+      </div>
+    </div>
+    <div class="rec-list scroll-y" id="recList"></div>
+  </section>
+
+  <!-- ================= JOURNAL ================= -->
+  <section class="view" id="v-journal">
+    <header class="top">
+      <div class="title grow">Journal</div>
+      <button class="icon-btn" id="jPlan" aria-label="Plan practice" title="Plan practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg></button>
+      <button class="icon-btn" id="jExport" aria-label="Export journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
+      <button class="icon-btn" data-settings aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></button>
+    </header>
+    <div class="jr-list scroll-y" id="jScroll">
+      <div class="card" style="padding:0">
+        <div class="today">
+          <div class="ring" id="ring"></div>
+          <div>
+            <div class="streak" id="streakBox"></div>
+            <div class="week-line" id="weekLine"></div>
+          </div>
+        </div>
+        <div class="today-sub" id="todaySub"></div>
+        <div class="week" id="week" data-h="week"></div>
+      </div>
+      <div id="nextNote" data-h="nextnote" hidden></div>
+      <div class="session" id="session"></div>
+      <div class="card trk" id="trk" data-h="tracker"></div>
+      <button class="card aw-card" id="awCard" data-h="awards"></button>
+      <div id="history"></div>
+    </div>
+  </section>
+
+  <!-- ================= TERMS ================= -->
+  <section class="view" id="v-terms">
+    <header class="top">
+      <div class="title grow">Terms</div>
+      <button class="icon-btn" data-settings aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></button>
+    </header>
+    <div class="dsearch">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>
+      <input id="dQ" type="search" placeholder="Search terms, symbols, abbreviations" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search the dictionary">
+      <button id="dClear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+    </div>
+    <div class="dcats" id="dCats" role="tablist" aria-label="Categories"></div>
+    <div class="dlist scroll-y" id="dList"></div>
+    <nav class="didx" id="dIdx" aria-label="Jump to letter" hidden></nav>
+    <div class="didx-pop" id="dIdxPop" aria-hidden="true" hidden></div>
+  </section>
+
+</main>
+
+<div class="sess-bar" id="sessBar" hidden>
+  <button class="sb-go" id="sbGo" aria-label="Go to your practice session"><i class="sb-dot"></i><span>Practicing</span><b id="sbTime">0:00</b></button>
+  <button class="sb-fin" id="sbFinish">Finish</button>
+</div>
+<nav class="tabs">
+  <button class="tab" data-tab="tuner" data-h="tab-tuner"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4.2 16.5a8.5 8.5 0 1 1 15.6 0"/><path d="M12 15.5l3.6-6"/><circle cx="12" cy="15.8" r="1.4" fill="currentColor" stroke="none"/></svg></span><span class="tab-label">Tuner</span></button>
+  <button class="tab" data-tab="metro" id="metroTab" data-h="tab-metro"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.3 3.5h5.4l4 17H5.3z"/><path d="M7.4 15.5h9.2"/><path d="M12 15.5l5.5-9"/></svg><i class="live"></i></span><span class="tab-label">Metronome</span></button>
+  <button class="tab" data-tab="drone" id="droneTab" data-h="tab-drone"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2.5 12c1.6 0 1.6-6 3.2-6s1.6 12 3.2 12 1.6-12 3.1-12 1.6 12 3.2 12 1.6-12 3.2-12 1.6 6 3.1 6"/></svg><i class="live"></i></span><span class="tab-label">Drone</span></button>
+  <button class="tab" data-tab="rec" id="recTab" data-h="tab-rec"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><i class="live"></i></span><span class="tab-label">Record</span></button>
+  <button class="tab" data-tab="terms" data-h="tab-terms"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.8"/><path d="M15.5 15.5L20.5 20.5"/><path d="M10.2 12.6V7.3l2.6.9"/><circle cx="9" cy="12.7" r="1.25" fill="currentColor" stroke="none"/></svg></span><span class="tab-label">Terms</span></button>
+  <button class="tab" data-tab="journal" id="journalTab" data-h="tab-journal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 8h6M9 11.5h4"/></svg><i class="live"></i></span><span class="tab-label" id="journalLabel">Journal</span></button>
+</nav>
+</div>
+
+<div id="flash"></div>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog"><div class="grab"></div><div id="sheetBody"></div></div>
+<div class="toast" id="toast"><span id="toastMsg"></span><button id="toastBtn" hidden></button></div>
+<div class="splash" id="splash" hidden></div>
+
+<div class="stage-bar" id="stageBar" hidden>
+  <div class="st-tabs"><button data-st="tuner">Tuner</button><button data-st="metro">Metronome</button><button data-st="drone">Drone</button></div>
+  <div class="st-ctl"><button class="round" id="stMinus"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 10h10"/></svg></button><button class="round st-play" id="stPlay"></button><button class="round" id="stPlus"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 10h10M10 5v10"/></svg></button></div>
+  <span class="st-info" id="stInfo"></span>
+  <button class="icon-btn" id="stExit" aria-label="Leave big-screen view" title="Leave big-screen view (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div class="qr-stage" id="qrStage" hidden>
+  <div class="qs-card"><canvas id="qsCv"></canvas><div class="qs-txt"><p class="qs-k">Tonic setup</p><h2 id="qsName"></h2><p id="qsSum"></p><p class="qs-how">Scan with your phone or Chromebook camera, then tap <b>Use this setup</b>.</p><p class="qs-link" id="qsLink"></p></div></div>
+  <button class="icon-btn qs-close" id="qsClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<script src="pitch.js"></script>
+<script src="js/core.js"></script>
+<script src="js/samplemeta.js"></script>
+<script src="js/wavetables.js"></script>
+<script src="js/sounds.js"></script>
+<script src="js/tuner.js"></script>
+<script src="js/metro.js"></script>
+<script src="js/drone.js"></script>
+<script src="js/rec.js"></script>
+<script src="js/journal.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/backup.js"></script>
+<script src="js/pip.js"></script>
+<script src="js/qrcode.js"></script>
+<script src="js/setups.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/review.js"></script>
+<script src="js/dictdata.js"></script>
+<script src="js/dictglyphs.js"></script>
+<script src="js/dictsvg.js"></script>
+<script src="js/appver.js"></script>
+<script src="js/portraits.js"></script>
+<script src="js/composerinfo.js"></script>
+<script src="js/dict.js"></script>
+<script src="js/dictaudio.js"></script>
+<script src="js/dictrec.js"></script>
+<script src="js/tour.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

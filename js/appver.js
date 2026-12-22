@@ -1,1 +1,1 @@
-var APP_LATEST = {"code":66,"v":"5.19.3","url":"https://raw.githubusercontent.com/xHarry777/Tonic/apk/Tonic.apk","size":78922118};
+var APP_LATEST = {"code":67,"v":"5.19.4","url":"https://raw.githubusercontent.com/xHarry777/Tonic/apk/Tonic.apk","size":78922118};

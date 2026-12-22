@@ -1466,8 +1466,9 @@ html.multi .tab:not(.on) .ic { opacity: .72; }
 @keyframes tab-mic { 0% { transform: translateY(0); } 40% { transform: translateY(-1.6px) scale(1.05); } 100% { transform: translateY(0); } }
 /* a tool that's on keeps moving, slowly, in a tinted pill */
 .tab.running .live { display: none; }
-.tab.running .ic { background: color-mix(in srgb, var(--accent) 24%, transparent); }
-.tab.running { color: var(--accent); }
+.tab { --tc: var(--accent); } html.multi .tab[data-tab="tuner"] { --tc: var(--c-tuner); } html.multi .tab[data-tab="metro"] { --tc: var(--c-metro); } html.multi .tab[data-tab="drone"] { --tc: var(--c-drone); } html.multi .tab[data-tab="rec"] { --tc: var(--c-rec); } html.multi .tab[data-tab="terms"] { --tc: var(--c-terms); } html.multi .tab[data-tab="journal"] { --tc: var(--c-journal); }
+.tab.running .ic { background: color-mix(in srgb, var(--tc) 24%, transparent); }
+.tab.running { color: var(--tc); } html.multi .tab.running .ic { opacity: 1; }
 @keyframes run-tick { from { transform: rotate(0deg); } to { transform: rotate(-62deg); } }
 @keyframes run-wave { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.35); } }
 @keyframes run-mic { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
@@ -1530,3 +1531,20 @@ html.multi .tab:not(.on) .ic { opacity: .72; }
 .ch-tabs { margin-bottom: 8px; } .ch-tiles { margin-top: 2px; }
 .tour-card .tour-list.play-rows { display: block; }
 .tour-card .sc-row { display: flex; gap: 8px; flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 2px 2px; } .tour-card .sc-row > * { flex: none; }
+html.multi #v-tuner { --tool: var(--c-tuner); --tool-ink: var(--ci-tuner); }
+html.multi #v-metro { --tool: var(--c-metro); --tool-ink: var(--ci-metro); }
+html.multi #v-drone { --tool: var(--c-drone); --tool-ink: var(--ci-drone); }
+html.multi #v-rec { --tool: var(--c-rec); --tool-ink: var(--ci-rec); }
+html.multi #v-scales { --tool: var(--c-rec); --tool-ink: var(--ci-rec); }
+html.multi #v-vib { --tool: var(--c-rec); --tool-ink: var(--ci-rec); }
+html.multi #v-journal { --tool: var(--c-journal); --tool-ink: var(--ci-journal); }
+html.multi #v-terms { --tool: var(--c-terms); --tool-ink: var(--ci-terms); }
+/* each page keeps its own color while it slides away */
+html.multi .view { --accent: var(--tool); --accent-ink: var(--tool-ink); --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent); --accent-mid: color-mix(in srgb, var(--accent) 30%, transparent); }
+#beatsWrap.mv-cv + .beats-hint { display: none; }
+:root.pip .fill > .beats-wrap.mv-cv, :root.pip .beats-wrap.mv-cv { flex: 1 1 0; min-height: 0; max-height: none; height: auto; }
+:root.pip #v-metro .bpm-wrap:not(.x) { margin-top: 1vh; flex: none; } :root.pip #v-metro:has(.mv-cv, .nota) .bpm { font-size: 30vh; line-height: 1; }
+:root.pip .beat.nv { padding-top: 0; } :root.pip .beat.nv .nv-ac { display: none; } :root.pip .beats.nota { height: auto; } :root.pip .beats.nota .nv-w svg { height: 34vh; } :root.pip .beats.nota.n2 .nv-w svg { height: 25vh; } :root.pip .beats.nota.n3 .nv-w svg, :root.pip .beats.nota.n4 .nv-w svg { height: 16vh; }
+:root.pip #v-metro .bpm { font-size: 32vh; line-height: 1; } :root.pip #v-metro:has(.beats.multi, .mv-cv, .nota) .bpm { font-size: 28vh; }
+:root.pip #v-metro .beats-wrap.ball { padding-top: 22vh; min-height: 0; } :root.pip #v-metro .beats-wrap.ball.multi { padding-top: 13vh; } :root.pip #v-metro .beats-wrap.ball .beats.multi { grid-auto-rows: 11vh; row-gap: 11vh; }
+:root.pip #v-metro .beats-wrap { min-height: 0; flex-shrink: 0; } :root.pip #v-metro .beats-wrap.mv-cv { flex-shrink: 1; }

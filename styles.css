@@ -404,7 +404,7 @@ nav.tabs { display: flex; height: 70px; flex: none; border-top: 1px solid var(--
 .sheet { position: fixed; left: 0; right: 0; bottom: 0; max-height: 88%; z-index: 11; overflow-y: auto; scrollbar-width: none; background: var(--surface); border-radius: 26px 26px 0 0; border-top: 1px solid var(--line2); transform: translateY(105%); transition: transform .3s cubic-bezier(.2, .8, .2, 1); padding: 0 16px 22px; }
 .sheet::-webkit-scrollbar { display: none; }
 .sheet.open { transform: none; }
-.sheet .grab { width: 40px; height: 4px; border-radius: 2px; background: var(--line2); margin: 10px auto 6px; }
+.sheet .grab { position: sticky; top: 0; z-index: 3; height: 20px; margin: 0 -16px; background: var(--surface); } .sheet .grab::before { content: ""; position: absolute; left: 50%; top: 10px; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: var(--line2); }
 .sheet h2 { font-family: var(--display); font-weight: 500; font-size: calc(24px * var(--ts)); margin: 8px 4px 12px; }
 .sheet h3 { font-family: var(--display); font-weight: 500; font-size: calc(20px * var(--ts)); margin: 26px 4px 4px; }
 .sheet h4 { margin: 20px 4px 8px; font-size: calc(13.5px * var(--ts)); color: var(--muted); font-weight: 700; }
@@ -489,7 +489,7 @@ nav.tabs { display: flex; height: 70px; flex: none; border-top: 1px solid var(--
 #flash.go { animation: flash .22s ease-out; }
 @keyframes flash { from { opacity: .32; } to { opacity: 0; } }
 .beats-wrap.ghost .beat.on .bar { opacity: .35; }
-.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 2; background: var(--surface); margin: 0 -16px; padding: 4px 16px 2px; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 20px; z-index: 2; background: var(--surface); margin: 0 -16px; padding: 4px 16px 2px; }
 .sheet-head h2 { margin: 8px 4px; }
 .rootgrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding: 0 4px; }
 .rootgrid button { height: 44px; border-radius: 12px; border: 1px solid var(--line2); font-family: var(--display); font-size: calc(19px * var(--ts)); font-variation-settings: "opsz" 72; }
@@ -1526,7 +1526,7 @@ html.multi .tab:not(.on) .ic { opacity: .72; }
 .bpm-side.r { right: 0; } .bpm-side.l { left: 0; }
 .beats.multi.nota { grid-auto-rows: auto !important; }
 .beats.nota .beat.on .num, .beats.multi.nota .beat.on .num { color: var(--accent) !important; font-weight: 750; }
-.lp-group { scroll-margin-top: 64px; }
+.lp-group { scroll-margin-top: 84px; }
 .ch-tabs { margin-bottom: 8px; } .ch-tiles { margin-top: 2px; }
 .tour-card .tour-list.play-rows { display: block; }
 .tour-card .sc-row { display: flex; gap: 8px; flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 2px 2px; } .tour-card .sc-row > * { flex: none; }

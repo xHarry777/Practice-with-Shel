@@ -55,7 +55,8 @@
         <div class="dl-mode" id="dlMode" role="group" aria-label="Drone or follow-along tone"><button data-v="drone">Drone</button><button data-v="follow">Follow</button></div>
       </div>
     </div>
-    <div class="trace" data-h="trace"><canvas id="traceCv"></canvas><span class="cap lbl" id="traceLbl">Pitch and volume · last 5 s</span><span class="cap ivl" id="ivl"></span><span class="cap r" id="tolCap"></span></div>
+    <div class="trace-row"><div class="shel-t" id="shelT" aria-hidden="true"></div>
+    <div class="trace" data-h="trace"><canvas id="traceCv"></canvas><span class="cap lbl" id="traceLbl">Pitch and volume · last 5 s</span><span class="cap ivl" id="ivl"></span><span class="cap r" id="tolCap"></span></div></div>
     <div class="strings-wrap" id="stringsWrap" data-h="strings" hidden>
       <div class="strings" id="strings"></div>
       <p class="hint">Tap a string to hear its pitch</p>
@@ -296,6 +297,7 @@
 <script src="pitch.js"></script>
 <script src="js/core.js"></script>
 <script src="js/solo.js"></script>
+<script src="js/shel.js"></script>
 <script src="js/samplemeta.js"></script>
 <script src="js/wavetables.js"></script>
 <script src="js/packs.js"></script>
@@ -305,6 +307,7 @@
 <script src="js/drone.js"></script>
 <script src="js/rec.js"></script>
 <script src="js/journal.js"></script>
+<script src="js/welcome.js"></script>
 <script src="js/settings.js"></script>
 <script src="js/backup.js"></script>
 <script src="js/pip.js"></script>

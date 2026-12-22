@@ -1453,3 +1453,6 @@ html.multi .tab:not(.on) .ic { opacity: .72; }
 .sheet .si-c .play-row { display: flex; scroll-snap-type: none; align-items: center; gap: 8px; margin: 0 -14px; padding: 2px 14px; scroll-padding: 0 14px; }
 .play-rows small { display: block; margin: 12px 0 6px; color: var(--muted); font-size: calc(12px * var(--ts)); font-weight: 700; } .play-rows small:first-child { margin-top: 0; }
 .round { transition: opacity .15s; } .round.off, .round:disabled { opacity: .3; } .round.off:active { transform: none; }
+.sheet .seg:not(.tall) button { flex: 1 1 auto; }
+@media (max-width: 380px) { .sheet .seg button { padding: 0 3px; } .sheet .seg.tall button { font-size: min(calc(13px * var(--ts)), 3.3vw); } .sheet .seg.tall small { font-size: min(calc(11px * var(--ts)), 3vw); } }
+.si-top > .pick { flex: 0 1 auto; min-width: 0; }

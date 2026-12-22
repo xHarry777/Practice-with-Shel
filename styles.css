@@ -1148,7 +1148,6 @@ input[type=time].field { color-scheme: inherit; }
 .d-l { position: sticky; top: -4px; z-index: 1; margin: 10px -16px 0; padding: 8px 20px 6px; background: var(--bg); font-family: var(--display); font-weight: 500; font-size: calc(18px * var(--ts)); color: var(--accent); }
 .de { border-bottom: 1px solid var(--line); }
 .de-h { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 2px; text-align: left; }
-.de-h:active { background: var(--surface); }
 .dsym { width: 64px; height: 48px; flex: none; display: grid; place-items: center; color: var(--text); border-radius: 10px; background: var(--surface); }
 .dsym svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .dsym.st { color: var(--text); }
@@ -1167,7 +1166,6 @@ input[type=time].field { color-scheme: inherit; }
 .de-c { font-size: calc(11.5px * var(--ts)); color: var(--faint); font-weight: 700; margin-top: 1px; }
 .de-x { padding: 0 2px 14px 4px; min-width: 0; }
 /* an open term grows its picture in place: beside the text, or across the whole row when it is a wide example */
-.de .dsym { transition: width .22s ease, height .22s ease; }
 .dsym.vf { display: flex; align-items: center; justify-content: center; padding: 3px; overflow: hidden; }
 .dsym.vf svg { width: 100%; height: 100%; min-height: 0; overflow: hidden; }
 .dsym .hl { fill: var(--accent); stroke: var(--accent); }
@@ -1201,7 +1199,6 @@ input[type=time].field { color-scheme: inherit; }
 .de.open.pwide .de-t { flex-basis: 100%; }
 .de.open.pwide .dsym { width: 100%; max-width: 460px; height: auto; aspect-ratio: var(--ar); max-height: 190px; padding: 8px 10px; }
 @media (min-width: 420px) { .de.open.pic .de-x { padding-left: 144px; } .de.open.pwide .de-x { padding-left: 4px; } }
-@media (prefers-reduced-motion: reduce) { .de .dsym { transition: none; } }
 .de-say { margin: 0 0 8px; color: var(--muted); font-size: calc(13.5px * var(--ts)); }
 .de-say b { color: var(--text); font-weight: 700; letter-spacing: .01em; }
 .de-bpm { margin: 0 0 10px; color: var(--muted); font-size: calc(13px * var(--ts)); line-height: 1.4; }

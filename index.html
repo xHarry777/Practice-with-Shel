@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, interactive-widget=resizes-content">
 <title>Tonic</title>
-<meta name="description" content="Tuner, metronome, drone, recorder and practice journal for strings and guitar.">
+<meta name="description" content="Tuner, metronome, drone, recorder, and practice journal for strings and guitar.">
 <meta name="theme-color" content="#0D0F12">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-48.png">
@@ -65,8 +65,7 @@
   <!-- ================= METRONOME ================= -->
   <section class="view" id="v-metro">
     <header class="top">
-      <div class="title grow">Metronome</div>
-      <div class="barcount" id="barCount"></div>
+      <div class="title grow mtitle">Metronome<div class="barcount" id="barCount"></div></div>
       <button class="icon-btn quiet-btn" data-quiet></button>
       <button class="icon-btn" data-setups aria-label="Setups" title="Setups"></button>
       <button class="icon-btn stage-btn" data-stage aria-label="Big-screen view" title="Big-screen view (P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M12 16.5V20M8 20h8"/></svg></button>
@@ -77,6 +76,8 @@
       <div class="beats-wrap" id="beatsWrap"><canvas id="ballCv" hidden></canvas><div class="beats" id="beats"></div></div>
       <p class="beats-hint" data-h="mhint">Tap a beat to change it: accent, downbeat, off</p>
       <div class="bpm-wrap">
+        <button class="bpm-side l" id="mvBtn" aria-label="Change the picture" title="Change the picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17c1.5-9 6.5-9 8 0 1.5-6.5 5.5-6.5 7.5 0"/><circle cx="8" cy="6" r="2" fill="currentColor" stroke="none"/><path d="M3 20.5h18"/></svg></button>
+        <button class="bpm-side r" id="sbOpen" data-h="builder" aria-label="Speed builder" title="Speed builder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.5h4v-4h4v-4h4v-4h4"/><path d="M17 3.5l3 3-3 3"/></svg></button>
         <div class="bpm" id="bpm">100</div>
         <div class="tempo-name" data-h="tname"><span class="nt" id="beatGlyph"></span><span>BPM ·</span><em id="tempoName">Andante</em></div>
       </div>
@@ -95,12 +96,12 @@
             <button class="round sm adv-m" id="beatsUp" aria-label="More beats"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 10h10M10 5v10"/></svg></button>
           </div>
         </div>
-        <div class="row stack" data-h="rhythm">
-          <div class="rhead"><span class="label" id="rLabel">Rhythm on each beat</span><button class="mixbtn" id="mixBtn" aria-pressed="false">Hold to mix</button></div>
+        <div class="row rh" data-h="rhythm">
           <div class="rbar" id="rbar" hidden></div>
+          <div class="rh-l"><span class="label" id="rLabel">Rhythm</span><button class="mixbtn" id="mixBtn" aria-pressed="false">Hold to mix</button></div>
           <div class="rstrip" id="rstrip"></div>
         </div>
-        <div class="row sb" id="sb" data-h="builder">
+        <div class="row sb" id="sb" data-h="builder" hidden>
           <button class="sb-open" id="sbHead" aria-label="Speed builder settings"><span class="label">Speed builder</span><span class="sb-sum" id="sbSum">Set a goal tempo</span></button>
           <div class="sb-quick" id="sbQuick">
             <button class="pct" id="pctDown" aria-label="5 percent slower">−5%</button>
@@ -297,6 +298,7 @@
 <script src="js/solo.js"></script>
 <script src="js/samplemeta.js"></script>
 <script src="js/wavetables.js"></script>
+<script src="js/packs.js"></script>
 <script src="js/sounds.js"></script>
 <script src="js/tuner.js"></script>
 <script src="js/metro.js"></script>

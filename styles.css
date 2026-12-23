@@ -1734,4 +1734,4 @@ b, strong { font-weight: 700; }
 .st-ctl { gap: var(--q2); } .st-ctl .round { width: var(--q12); height: var(--q12); }
 @media (max-width: 380px) { .dl-mode button { font-size: calc(12px * var(--ts)); } .sc-tog span { font-size: calc(13px * var(--ts)); } }
 /* the symbol boxes in Terms hold drawings made for one size, so they don't shrink with the tine */
-.dsym { --t: 16px; --q1: 4px; --q2: 8px; --q3: 12px; --q4: 16px; }
+.dsym { --t: 16px; --q1: 4px; --q2: 8px; --q3: 12px; --q4: 16px; --q12: 48px; }

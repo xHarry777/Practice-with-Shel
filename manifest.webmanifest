@@ -1,12 +1,12 @@
 {
-  "name": "Tonic: tuner, metronome & practice journal",
-  "short_name": "Tonic",
-  "description": "Tuner, metronome, drone, recorder and practice journal for strings and guitar.",
+  "name": "Practice with Shel",
+  "short_name": "Shel",
+  "description": "Your musical toolkit: a tuner, metronome, drone, recorder, scales, terms, and practice journal.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0D0F12",
+  "background_color": "#4B3B8F",
   "theme_color": "#0D0F12",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

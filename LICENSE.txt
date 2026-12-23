@@ -1,8 +1,8 @@
-Tonic
+Practice with Shel
 Copyright (c) 2026 Harris Grossman. All rights reserved.
 
-You may use the Tonic app and website for personal practice and teaching. No permission is given to copy,
-modify, redistribute or sell Tonic's code or design without written permission from the owner.
+You may use the Practice with Shel app and website for personal practice and teaching. No permission is given to copy,
+modify, redistribute or sell its code or design without written permission from the owner.
 
-Third-party sounds, recordings, fonts, images and code included with Tonic remain under their own licenses;
+Third-party sounds, recordings, fonts, images and code included with it remain under their own licenses;
 this notice does not change or limit them.

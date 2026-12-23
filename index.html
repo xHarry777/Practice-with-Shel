@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, interactive-widget=resizes-content">
-<title>Tonic</title>
-<meta name="description" content="Tuner, metronome, drone, recorder, and practice journal for strings and guitar.">
+<title>Practice with Shel</title>
+<meta name="description" content="Your musical toolkit: a tuner, metronome, drone, recorder, scales, terms, and practice journal, with Shel the tuning fork.">
 <meta name="theme-color" content="#0D0F12">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-48.png">
@@ -56,7 +56,7 @@
         <div class="dl-mode" id="dlMode" role="group" aria-label="Drone or follow-along tone"><button data-v="drone">Drone</button><button data-v="follow">Follow</button></div>
       </div>
     </div>
-    <div class="trace" data-h="trace"><canvas id="traceCv"></canvas><span class="cap lbl" id="traceLbl">Pitch and volume · last 5 s</span><span class="cap ivl" id="ivl"></span><span class="cap r" id="tolCap"></span></div>
+    <div class="trace" data-h="trace"><canvas id="traceCv"></canvas><span class="cap lbl" id="traceLbl"><span>Pitch and volume</span> <span>· last 5 s</span></span><span class="cap ivl" id="ivl"></span><span class="cap r" id="tolCap"></span></div>
     <div class="strings-wrap" id="stringsWrap" data-h="strings" hidden>
       <div class="strings" id="strings"></div>
       <p class="hint">Tap a string to hear its pitch</p>
@@ -281,9 +281,9 @@
 <div class="splash" id="splash" hidden></div>
 <div class="one-tab" id="solo" hidden role="dialog" aria-modal="true" aria-labelledby="soloT">
   <img src="icons/apple-touch-icon.png" alt="" width="72" height="72">
-  <h1 id="soloT">Tonic is already open</h1>
+  <h1 id="soloT">This app is already open</h1>
   <p>It&rsquo;s running in another tab or window. Go back to that one, or use it here instead.</p>
-  <button class="primary" id="soloUse">Use Tonic here</button>
+  <button class="primary" id="soloUse">Use it here</button>
   <p class="one-tab-why" id="soloWhy" role="status"></p>
 </div>
 
@@ -294,7 +294,7 @@
   <button class="icon-btn" id="stExit" aria-label="Leave big-screen view" title="Leave big-screen view (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 <div class="qr-stage" id="qrStage" hidden>
-  <div class="qs-card"><canvas id="qsCv"></canvas><div class="qs-txt"><p class="qs-k">Tonic setup</p><h2 id="qsName"></h2><p id="qsSum"></p><p class="qs-how">Scan with your phone or Chromebook camera, then tap <b>Use this setup</b>.</p><p class="qs-link" id="qsLink"></p></div></div>
+  <div class="qs-card"><canvas id="qsCv"></canvas><div class="qs-txt"><p class="qs-k">Practice with Shel setup</p><h2 id="qsName"></h2><p id="qsSum"></p><p class="qs-how">Scan with your phone or Chromebook camera, then tap <b>Use this setup</b>.</p><p class="qs-link" id="qsLink"></p></div></div>
   <button class="icon-btn qs-close" id="qsClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 <script src="pitch.js"></script>
@@ -337,6 +337,7 @@
 <script src="js/tour.js"></script>
 <script src="js/scaleglyphs.js"></script>
 <script src="js/printglyphs.js"></script>
+<script src="js/shelmark.js"></script>
 <script src="js/scales.js"></script>
 <script src="js/vibrato.js"></script>
 <script src="js/soundtest.js"></script>

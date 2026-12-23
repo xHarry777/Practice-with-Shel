@@ -1628,3 +1628,7 @@ body:has(> .tour) .toast { opacity: 0 !important; pointer-events: none !importan
 .sc-inst { flex: none; align-self: center; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; margin: 2px 0 6px; border-radius: 19px; border: 1px solid var(--line2); background: var(--surface); font-size: calc(14px * var(--ts)); color: var(--muted); } .sc-inst b { color: var(--text); font-weight: 700; } .sc-inst svg { width: 14px; height: 14px; }
 .sc-wrap { display: flex; flex-wrap: wrap; gap: 8px; } @media (orientation: landscape) and (max-height: 520px) { .sc-inst { display: none; } }
 :root.pip .beats-wrap.mv-shel .beats { height: auto; }
+/* an open term: everything under the definition is evenly spaced and lines up with it */
+.de-x { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; } .de-x > * { margin: 0 !important; max-width: 100%; } .de-x > .de-hear { width: 100%; max-width: 520px; } .de-x > .de-fam { width: 100%; }
+.de-x > .de-say + .de-bpm { margin-top: -6px !important; } .de:not(.bare):not(.pic) .de-x { padding-left: 2px; } .de-see { row-gap: 8px; }
+.de.open:not(.prow) .de-d, .de-more { font-size: calc(15px * var(--ts)); line-height: 1.45; }

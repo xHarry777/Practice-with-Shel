@@ -1688,3 +1688,7 @@ html.multi .set-sec, html.multi .set-jump [data-jump] { --accent-soft: color-mix
 @media (max-width: 380px) { .dp-head { gap: 6px; } .dp-head .seg button { padding: 0 2px; font-size: min(calc(13px * var(--ts)), 3.3cqw); } }
 .si-top > .pick span { white-space: normal; line-height: 1.2; }
 @media (min-width: 400px) { .si .seg button { min-width: 30px; } }
+
+.ask { position: fixed; inset: 0; z-index: 15; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0, 0, 0, .55); }
+.ask-in { width: 100%; max-width: 340px; display: grid; gap: 10px; padding: 22px 18px 14px; background: var(--surface); border-radius: 24px; } .ask-in h3 { margin: 0 0 6px; text-align: center; font-family: var(--display); font-weight: 500; font-size: calc(22px * var(--ts)); } .ask-in button { width: 100%; }
+.opt:disabled { opacity: .45; }

@@ -1,1 +1,1 @@
-var APP_LATEST = {"need":111,"nh":"3119eb3b1209","code":116,"v":"0.5.63","url":"https://raw.githubusercontent.com/xHarry777/Practice-with-Shel/apk/Tonic.apk","size":43315588};
+var APP_LATEST = {"need":117,"nh":"3f0db8aacb50","code":117,"v":"0.5.64","url":"https://raw.githubusercontent.com/xHarry777/Practice-with-Shel/apk/Tonic.apk","size":43135364};

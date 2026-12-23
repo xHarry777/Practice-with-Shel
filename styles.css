@@ -1618,3 +1618,8 @@ body:has(> .tour) .toast { opacity: 0 !important; pointer-events: none !importan
 .show-b { display: flex; gap: 10px; margin-top: 20px; } .show-b button { flex: 1; } .onstage .primary { background: #edb03f; color: #1b150c; } .onstage .secondary { background: rgba(255, 247, 230, .12); color: #fff7e6; border-color: transparent; }
 @media (max-height: 520px) and (min-width: 560px) { .onstage { flex-direction: row; align-items: center; } .show-pic { width: 50%; margin: 0 0 0 20px; } .show-in { flex: 0 1 44%; } }
 @media (prefers-reduced-motion: reduce) { .onstage { animation: none; } }
+/* hats */
+.hat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 8px; } .hat { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 8px 6px 10px; border-radius: 16px; border: 2px solid var(--line2); min-width: 0; } .hat.on { border-color: var(--accent); background: var(--accent-soft); }
+.hat-pic { position: relative; display: block; width: 100%; height: 104px; margin-bottom: 4px; } .hat b { font-size: calc(14px * var(--ts)); line-height: 1.2; } .hat span { font-size: calc(12.5px * var(--ts)); line-height: 1.25; color: var(--muted); margin-top: 3px; } .hat.locked { border-style: dashed; } .hat.locked .hat-pic { opacity: .5; filter: grayscale(.85); }
+.hat-open .hat-pic { flex: none; width: 52px; height: 64px; margin: 0 6px 0 0; }
+.hat-open { justify-content: flex-start; border: 1px solid var(--line2); margin: 12px 0 4px; }

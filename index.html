@@ -74,7 +74,7 @@
       <button class="icon-btn" data-settings aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></button>
     </header>
     <div class="fill">
-      <div class="beats-wrap" id="beatsWrap"><canvas id="ballCv" hidden></canvas><div class="beats" id="beats"></div></div>
+      <div class="beats-wrap" id="beatsWrap"><canvas id="ballCv" hidden></canvas><div id="shelM" class="shel-m" aria-hidden="true"></div><div class="beats" id="beats"></div></div>
       <p class="beats-hint" data-h="mhint">Tap a beat to change it: accent, downbeat, off</p>
       <div class="bpm-wrap">
         <button class="bpm-side l" id="mvBtn" aria-label="Change the picture" title="Change the picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17c1.5-9 6.5-9 8 0 1.5-6.5 5.5-6.5 7.5 0"/><circle cx="8" cy="6" r="2" fill="currentColor" stroke="none"/><path d="M3 20.5h18"/></svg></button>
@@ -219,6 +219,7 @@
       <button class="icon-btn" data-settings aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></button>
     </header>
     <div class="jr-list scroll-y" id="jScroll">
+      <div class="shel-at jr-shel"><div id="shelJ" aria-hidden="true"></div><p id="shelJT"></p></div>
       <div class="card" style="padding:0">
         <div class="today">
           <div class="ring" id="ring"></div>
@@ -242,6 +243,7 @@
   <section class="view" id="v-terms">
     <header class="top">
       <div class="title grow">Terms</div>
+      <div class="shel-at" id="shelW" aria-hidden="true"></div>
       <button class="icon-btn" data-settings aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></button>
     </header>
     <div class="dsearch">
@@ -299,6 +301,8 @@
 <script src="js/core.js"></script>
 <script src="js/solo.js"></script>
 <script src="js/shel.js"></script>
+<script src="js/shelscenes.js"></script>
+<script src="js/shelapp.js"></script>
 <script src="js/samplemeta.js"></script>
 <script src="js/wavetables.js"></script>
 <script src="js/packs.js"></script>

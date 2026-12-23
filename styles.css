@@ -1668,3 +1668,4 @@ html.multi .set-sec, html.multi .set-jump [data-jump] { --accent-soft: color-mix
 .take-head .chev { flex: none; width: 20px; height: 20px; color: var(--muted); transition: transform .2s; } .take.open .take-head .chev { transform: rotate(180deg); } .take.open .take-mini { display: none; }
 .rec-list:has(.rec-none) { display: flex; flex-direction: column; } .rec-none { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 20px 10px; } .rec-none .shel-re { position: relative; flex: 1 1 0; width: 100%; min-height: 84px; max-height: 330px; margin-bottom: 10px; } .rec-none { color: var(--muted); }
 @media (max-width: 385px) { .take-mini { display: none; } }
+.sp-bday { background: var(--accent-soft); border-color: var(--accent); }

@@ -1632,9 +1632,14 @@ body:has(> .tour) .toast { opacity: 0 !important; pointer-events: none !importan
 .de.open:not(.prow) .de-d, .de-more { font-size: calc(15px * var(--ts)); line-height: 1.45; }
 .de.flat .de-h { cursor: default; } .de.flat .de-h:active { transform: none; background: none; }
 /* the vertical tuner display */
-:root.tall-tuner:not(.shel) .gauge .note, :root.tall-tuner.pip .gauge .note { left: 6%; right: auto; bottom: 50%; transform: translateY(50%); max-width: 48%; text-align: left; }
+:root.tall-tuner.pip .gauge .note, :root.tall-tuner.stage:not(.shel) .gauge .note { left: 6%; right: auto; bottom: 50%; transform: translateY(50%); max-width: 48%; text-align: left; }
+:root.tall-tuner:not(.pip):not(.stage) #v-tuner .trace { flex: 0 1 104px; min-height: 58px; margin-top: 12px; } :root.tall-tuner:not(.pip):not(.stage) .readouts { margin-top: 8px; }
 :root.tall-tuner.shel:not(.pip) .readouts > div:first-child { right: auto; left: 0; bottom: calc(100% + 4px); text-align: left; } :root.tall-tuner.shel:not(.pip) .gauge .note { bottom: auto; top: 0; } :root.tall-tuner.shel:not(.pip) .readouts .hz { left: auto; right: 0; bottom: auto; top: 10px; }
-:root.tall-tuner.shel:not(.pip):not(.stage) #shelT { right: 42%; left: 12%; }
+:root.tall-tuner.shel:not(.pip):not(.stage) #shelT { right: 23%; left: 7%; }
+/* without Shel, the numbers get the room: a giant note with the cents and pitch under it */
+:root.tall-tuner:not(.shel):not(.pip):not(.stage) .gauge .note { left: 0; right: 46%; bottom: 54%; text-align: center; } :root.tall-tuner:not(.shel):not(.pip):not(.stage) .gauge .note .oct { font-size: .26em; }
+:root.tall-tuner:not(.shel):not(.pip):not(.stage) .readouts { position: relative; display: flex; justify-content: center; } :root.tall-tuner:not(.shel):not(.pip):not(.stage) .readouts > div:not(.status) { position: absolute; left: 0; width: 54%; text-align: center; }
+:root.tall-tuner:not(.shel):not(.pip):not(.stage) .readouts > div:first-child { bottom: calc(100% + 8px + var(--tg) * .23); } :root.tall-tuner:not(.shel):not(.pip):not(.stage) .readouts > div:first-child .num { font: 500 min(calc(var(--tg) * .15), 17vw)/1 var(--display); } :root.tall-tuner:not(.shel):not(.pip):not(.stage) .readouts > .hz { bottom: calc(100% + 8px + var(--tg) * .1); }
 
 /* Ensemble: each part of Settings keeps its own color, whichever tool you came from */
 html.multi #sec-tuner, html.multi .set-jump [data-jump="tuner"] { --accent: var(--c-tuner); --accent-ink: var(--ci-tuner); }

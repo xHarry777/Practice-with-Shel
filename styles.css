@@ -1687,4 +1687,4 @@ html.multi .set-sec, html.multi .set-jump [data-jump] { --accent-soft: color-mix
 .mv b { overflow-wrap: anywhere; }
 @media (max-width: 380px) { .dp-head { gap: 6px; } .dp-head .seg button { padding: 0 2px; font-size: min(calc(13px * var(--ts)), 3.3cqw); } }
 .si-top > .pick span { white-space: normal; line-height: 1.2; }
-@media (min-width: 400px) { .si-top > .seg button { min-width: 30px; } }
+@media (min-width: 400px) { .si .seg button { min-width: 30px; } }

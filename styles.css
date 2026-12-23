@@ -1341,7 +1341,7 @@ html.multi .tab:not(.on) .ic { opacity: .72; }
 
 .rv-count { margin: var(--q2) 0 0; color: var(--muted); font-size: calc(13px * var(--ts)); text-align: center; }
 
-.toast.top { top: calc(14px + env(safe-area-inset-top, 0px)); bottom: auto; height: auto; transform: translateY(-20px); }
+.toast.top { top: calc(62px + env(safe-area-inset-top, 0px)); bottom: auto; height: auto; transform: translateY(-20px); }
 .toast.top.show { transform: none; }
 .tour-choice { display: flex; flex-direction: column; gap: var(--q2); }
 .tour.choosing .tour-btns { display: none; }

@@ -1632,3 +1632,23 @@ body:has(> .tour) .toast { opacity: 0 !important; pointer-events: none !importan
 .de-x { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; } .de-x > * { margin: 0 !important; max-width: 100%; } .de-x > .de-hear { width: 100%; max-width: 520px; } .de-x > .de-fam { width: 100%; }
 .de-x > .de-say + .de-bpm { margin-top: -6px !important; } .de:not(.bare):not(.pic) .de-x { padding-left: 2px; } .de-see { row-gap: 8px; }
 .de.open:not(.prow) .de-d, .de-more { font-size: calc(15px * var(--ts)); line-height: 1.45; }
+.de.flat .de-h { cursor: default; } .de.flat .de-h:active { transform: none; background: none; }
+/* the vertical tuner display */
+:root.tall-tuner:not(.shel) .gauge .note, :root.tall-tuner.pip .gauge .note { left: 6%; right: auto; bottom: 50%; transform: translateY(50%); max-width: 48%; text-align: left; }
+:root.tall-tuner.shel:not(.pip) .readouts > div:first-child { right: auto; left: 0; bottom: calc(100% + 4px); text-align: left; } :root.tall-tuner.shel:not(.pip) .gauge .note { bottom: auto; top: 0; } :root.tall-tuner.shel:not(.pip) .readouts .hz { left: auto; right: 0; bottom: auto; top: 10px; }
+:root.tall-tuner.shel:not(.pip):not(.stage) #shelT { right: 42%; left: 12%; }
+
+/* Ensemble: each part of Settings keeps its own color, whichever tool you came from */
+html.multi #sec-tuner, html.multi .set-jump [data-jump="tuner"] { --accent: var(--c-tuner); --accent-ink: var(--ci-tuner); }
+html.multi #sec-metro, html.multi .set-jump [data-jump="metro"] { --accent: var(--c-metro); --accent-ink: var(--ci-metro); }
+html.multi #sec-drone, html.multi .set-jump [data-jump="drone"] { --accent: var(--c-drone); --accent-ink: var(--ci-drone); }
+html.multi #sec-practice, html.multi .set-jump [data-jump="practice"] { --accent: var(--c-journal); --accent-ink: var(--ci-journal); }
+html.multi #sec-terms, html.multi .set-jump [data-jump="terms"] { --accent: var(--c-terms); --accent-ink: var(--ci-terms); }
+html.multi #sec-look, html.multi .set-jump [data-jump="look"] { --accent: var(--c-rec); --accent-ink: var(--ci-rec); }
+html.multi #sec-pip, html.multi .set-jump [data-jump="pip"] { --accent: var(--c-metro); --accent-ink: var(--ci-metro); }
+html.multi #sec-data, html.multi .set-jump [data-jump="data"] { --accent: var(--c-tuner); --accent-ink: var(--ci-tuner); }
+html.multi #sec-adv, html.multi .set-jump [data-jump="adv"] { --accent: var(--c-drone); --accent-ink: var(--ci-drone); }
+html.multi #sec-more, html.multi .set-jump [data-jump="more"] { --accent: var(--c-terms); --accent-ink: var(--ci-terms); }
+html.multi .set-sec, html.multi .set-jump [data-jump] { --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent); --accent-mid: color-mix(in srgb, var(--accent) 30%, transparent); }
+:root.tall-tuner.pip .readouts { justify-content: center; } :root.tall-tuner.pip .readouts .status, :root.tall-tuner.pip .readouts .hz { display: none; }
+.vol-l { display: inline-flex; align-items: center; white-space: nowrap; }

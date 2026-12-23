@@ -66,7 +66,7 @@
   <!-- ================= METRONOME ================= -->
   <section class="view" id="v-metro">
     <header class="top">
-      <div class="title grow mtitle">Metronome<div class="barcount" id="barCount"></div></div>
+      <div class="title grow">Metronome</div>
       <button class="icon-btn quiet-btn" data-quiet></button>
       <button class="icon-btn" data-setups aria-label="Setups" title="Setups"></button>
       <button class="icon-btn stage-btn" data-stage aria-label="Big-screen view" title="Big-screen view (P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M12 16.5V20M8 20h8"/></svg></button>
@@ -75,7 +75,7 @@
     </header>
     <div class="fill">
       <div class="beats-wrap" id="beatsWrap"><canvas id="ballCv" hidden></canvas><div id="shelM" class="shel-m" aria-hidden="true"></div><div class="beats" id="beats"></div></div>
-      <p class="beats-hint" data-h="mhint">Tap a beat to change it: accent, downbeat, off</p>
+      <p class="beats-hint" id="barCount" data-h="mhint"></p>
       <div class="bpm-wrap">
         <button class="bpm-side l" id="mvBtn" aria-label="Change the picture" title="Change the picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17c1.5-9 6.5-9 8 0 1.5-6.5 5.5-6.5 7.5 0"/><circle cx="8" cy="6" r="2" fill="currentColor" stroke="none"/><path d="M3 20.5h18"/></svg></button>
         <button class="bpm-side r" id="sbOpen" data-h="builder" aria-label="Speed builder" title="Speed builder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.5h4v-4h4v-4h4v-4h4"/><path d="M17 3.5l3 3-3 3"/></svg></button>
@@ -219,7 +219,7 @@
       <button class="icon-btn" data-settings aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></button>
     </header>
     <div class="jr-list scroll-y" id="jScroll">
-      <div class="shel-at jr-shel"><div id="shelJ" aria-hidden="true"></div><p id="shelJT"></p></div>
+      <div class="shel-at jr-shel"><div id="shelJ" aria-hidden="true"></div><p id="shelJT"></p><button class="jr-hats" id="jHats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V7.5C7 5.5 9 5 12 5s5 .5 5 2.5V16M3 16.5c2.5 2 15.500 2 18 0M7 12.500c2 1.200 8 1.200 10 0"/></svg>Shel’s hats</button></div>
       <div class="card" style="padding:0">
         <div class="today">
           <div class="ring" id="ring"></div>

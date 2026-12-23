@@ -1694,3 +1694,12 @@ html.multi .set-sec, html.multi .set-jump [data-jump] { --accent-soft: color-mix
 .opt:disabled { opacity: .45; }
 .pwave .wz { position: absolute; right: 2px; bottom: 4px; width: 40px; height: 40px; padding: 6px; background: none; color: var(--text); } .pwave .wz[hidden] { display: none; }
 .pwave .wz svg { display: block; width: 28px; height: 28px; padding: 6px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line2); }
+/* Tutti Frutti, pastel, light mode: each tool's cards take a pale wash of its color */
+html.pastel #v-tuner { --tint: var(--ct-tuner); }
+html.pastel #v-metro { --tint: var(--ct-metro); }
+html.pastel #v-drone { --tint: var(--ct-drone); }
+html.pastel #v-rec { --tint: var(--ct-rec); }
+html.pastel #v-terms { --tint: var(--ct-terms); }
+html.pastel #v-journal { --tint: var(--ct-journal); }
+html.pastel .view { --surface: color-mix(in srgb, var(--tint) 55%, #FFFFFF); --surface2: color-mix(in srgb, var(--tint) 85%, #FFFFFF); --line: color-mix(in srgb, var(--tint) 80%, var(--accent)); }
+.swatches.sc-row .sw { width: calc(76px * var(--ts, 1)); flex: none; white-space: normal; line-height: 1.2; justify-content: flex-start; text-align: center; }

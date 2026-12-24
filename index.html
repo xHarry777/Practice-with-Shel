@@ -32,7 +32,7 @@
     </div>
     <div class="fill">
       <div class="gauge" id="gauge">
-        <canvas id="gaugeCv"></canvas>
+        <canvas id="gaugeCv" aria-hidden="true"></canvas>
         <div class="shel-at" id="shelT" aria-hidden="true"></div>
         <div class="note idle" id="note"><span id="noteName">A</span><span class="oct" id="noteOct"></span></div>
         <div class="mic-card" id="micCard" hidden>
@@ -56,7 +56,7 @@
         <div class="dl-mode" id="dlMode" role="group" aria-label="Drone or follow-along tone"><button data-v="drone">Drone</button><button data-v="follow">Follow</button></div>
       </div>
     </div>
-    <div class="trace" data-h="trace"><canvas id="traceCv"></canvas><span class="cap lbl" id="traceLbl"><span>Pitch and volume</span> <span>· last 5 s</span></span><span class="cap ivl" id="ivl"></span><span class="cap r" id="tolCap"></span></div>
+    <div class="trace" data-h="trace"><canvas id="traceCv" role="img" aria-label="Your pitch over the last few seconds"></canvas><span class="cap lbl" id="traceLbl"><span>Pitch and volume</span> <span>· last 5 s</span></span><span class="cap ivl" id="ivl"></span><span class="cap r" id="tolCap"></span></div>
     <div class="strings-wrap" id="stringsWrap" data-h="strings" hidden>
       <div class="strings" id="strings"></div>
       <p class="hint">Tap a string to hear its pitch</p>
@@ -136,7 +136,7 @@
         <button class="wheel-center" id="wheelCenter" aria-label="Play or stop the drone"><span class="shel-at" id="shelD" aria-hidden="true"></span><span class="wc-name" id="wcName">D</span><span class="wc-q" id="wcQual"></span><span class="wc-play" id="wcPlay">Tap to play</span></button>
       </div>
       <div class="pip-only pip-drone"><b id="pipName"></b><span id="pipSub"></span></div>
-      <button class="wave" id="waveBtn" data-h="wave" aria-label="Play or stop the drone"><canvas id="waveCv"></canvas><span class="wave-hint" id="waveHint">Tap to play</span></button>
+      <button class="wave" id="waveBtn" data-h="wave" aria-label="Play or stop the drone"><canvas id="waveCv" aria-hidden="true"></canvas><span class="wave-hint" id="waveHint">Tap to play</span></button>
       <div class="drone-meta" id="droneMeta" data-h="dmeta"></div>
       <div class="card drone-card">
         <div class="row">
@@ -189,7 +189,7 @@
     </header>
     <div class="rec-panel">
       <div class="shel-at" id="shelR" aria-hidden="true"></div>
-      <div class="rec-wave"><canvas id="recCv"></canvas><span class="cap" id="recCap">Input level</span></div>
+      <div class="rec-wave"><canvas id="recCv" role="img" aria-label="How loud your recording is"></canvas><span class="cap" id="recCap">Input level</span></div>
       <div class="rec-time" id="recTime">0:00</div>
       <div class="rec-row">
         <div class="rec-side"><button class="countin" id="countInBtn">Count-in<b id="countInVal">Off</b></button></div>
@@ -276,6 +276,7 @@
 </div>
 
 <div id="flash"></div>
+<div class="sr-say" id="sayTuner" role="status" aria-live="polite"></div>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog"><div class="grab"></div><div id="sheetBody"></div></div>
 <div class="toast" id="toast"><span id="toastMsg"></span><button id="toastBtn" hidden></button></div>
@@ -344,6 +345,7 @@
 <script src="js/scales.js"></script>
 <script src="js/vibrato.js"></script>
 <script src="js/soundtest.js"></script>
+<script src="js/access.js"></script>
 <script src="js/main.js"></script>
 <script src="js/update.js"></script>
 </body>

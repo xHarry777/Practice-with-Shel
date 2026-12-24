@@ -494,6 +494,7 @@ nav.tabs { display: flex; height: 70px; flex: none; border-top: 1px solid var(--
 .actions:has(.tap.h-off) { grid-template-columns: 1fr; }
 #flash { position: fixed; inset: 0; z-index: 9; pointer-events: none; background: var(--accent); opacity: 0; }
 #flash.go { animation: flash .22s ease-out; }
+#flash.small.go { animation-name: flashS; } @keyframes flashS { from { opacity: .16; } to { opacity: 0; } }
 @keyframes flash { from { opacity: .32; } to { opacity: 0; } }
 .beats-wrap.ghost .beat.on .bar { opacity: .35; }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: var(--q3); position: sticky; top: 20px; z-index: 2; background: var(--surface); margin: 0 calc(var(--q4) * -1); padding: var(--q1) var(--q4) var(--hair); }
@@ -1750,3 +1751,6 @@ b, strong { font-weight: 700; }
 .st-end { display: flex; flex-direction: column; align-items: center; gap: var(--q2); padding: var(--q4) 0; text-align: center; } .st-shel { position: relative; width: 170px; height: 186px; } .st-btns { display: flex; flex-direction: column; gap: var(--q2); }
 .ed-hits { margin-top: var(--q2); } .ed-hits button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--q3); padding: var(--q2) var(--q1); border-bottom: 1px solid var(--line); text-align: left; } .ed-hits button > span { min-width: 0; } .ed-hits i { font-style: normal; font-size: 20px; color: var(--accent); flex: none; } .ed-b { margin-top: var(--q2); }
 .de-acts { display: flex; flex-wrap: wrap; gap: var(--q2); margin: var(--q3) 0; } .de-acts svg { width: 18px; height: 18px; fill: none; } .de-star.on svg { fill: currentColor; } .de-star.on { color: var(--accent); } .d-study { margin-top: var(--q2); color: var(--accent); }
+.sr-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } #sheet:focus { outline: none; }
+.ax-key { display: flex; flex-wrap: wrap; gap: var(--q2); } .ax-key .status { margin: 0; }
+@media (max-height: 760px) { :root.bigtap .rec-none .shel-re, :root.bigtap .rec-none .buddy { display: none; } :root.bigtap .rec-list .rec-none { flex: none; } }

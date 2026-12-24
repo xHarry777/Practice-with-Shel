@@ -1479,9 +1479,10 @@ html.multi .tab:not(.on) .ic { opacity: .72; }
 /* metronome */
 
 .bpm-wrap { position: relative; }
-.bpm-side { position: absolute; top: calc(50% - 6px); transform: translateY(-50%); width: var(--q12); height: var(--q12); border-radius: 50%; display: grid; place-items: center; color: var(--muted); } .bpm-side.l { left: -4px; } .bpm-side.r { right: -4px; }
-.bpm-side svg { width: 24px; height: 24px; } .bpm-side:active { background: var(--surface2); } .bpm-side.on { color: var(--accent); background: var(--accent-soft); } .bpm-side.h-off { display: none; }
-:root.pip .bpm-side, :root.stage .bpm-side { display: none; }
+.bpm-col { position: absolute; container-type: size; top: 0; bottom: 0; width: calc(var(--t) * 4.75); display: flex; flex-direction: column; justify-content: center; gap: var(--q2); } .bpm-col.l { left: calc(var(--q1) * -1); } .bpm-col.r { right: calc(var(--q1) * -1); }
+.bpm-col button { flex: 0 1 calc(var(--t) * 3.75); min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--q1); border-radius: var(--q3); color: var(--muted); padding: 0 var(--hair); } .bpm-col button:active { background: var(--surface2); } .bpm-col button.on { color: var(--accent); background: var(--accent-soft); } .bpm-col button.h-off { display: none; }
+.bpm-col svg { width: 24px; height: 24px; flex: none; } .bpm-col span { font-size: min(calc(12px * var(--ts)), 14px); font-weight: 600; line-height: 1.1; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root.pip .bpm-col, :root.stage .bpm-col { display: none; }
 .sb[hidden] { display: none; }
 .row.rh { flex-wrap: wrap; align-items: center; gap: var(--q2) var(--q3); padding: var(--q2) 0; } .rh-l { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 76px; }
 .rh .rbar { flex: 1 0 100%; } .rh .rstrip { flex: 1 1 0; min-width: 0; margin: 0 calc(var(--q4) * -1) 0 0; padding: var(--hair) var(--q4) var(--hair) var(--hair); }
@@ -1502,7 +1503,7 @@ html.multi .tab:not(.on) .ic { opacity: .72; }
 .beat.nv { position: relative; padding: var(--q3) 0 var(--q1); } .beat.nv .nv-ac { position: absolute; top: 0; left: 0; right: 0; text-align: center; }
 #v-metro.metro-multi .nota .num, .nota .num { line-height: 1.15; margin: 0; }
 .nota.multi { row-gap: var(--q2); margin-bottom: var(--q2); }
-.bpm-side.r { right: 0; } .bpm-side.l { left: 0; }
+
 .beats.multi.nota { grid-auto-rows: auto !important; }
 .beats.nota .beat.on .num, .beats.multi.nota .beat.on .num { color: var(--accent) !important; font-weight: 750; }
 .lp-group { scroll-margin-top: calc(var(--t) * 5.25); }
@@ -1770,7 +1771,7 @@ b, strong { font-weight: 700; }
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 640px) { .sc-tog { min-width: var(--q11); padding: 0; } .sc-tog span { font-size: 11px; } .sc-tog b { font-size: 12px; } #v-scales .sc-bar { gap: 0; margin-left: 0; } #v-scales.active { padding: 0 var(--q2); } }
 
 /* the drone: the panel keeps the same rows whatever is playing, and the corners under the wheel hold the added octaves and the chord */
-.dr-band { position: relative; z-index: 1; display: grid; grid-template-rows: calc(var(--q11) * 2 + var(--q2)); grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr); column-gap: var(--q2); align-items: end; margin: calc(var(--q11) * -1) 0 var(--q3); pointer-events: none; } .dr-band > * { pointer-events: auto; }
+.dr-band { position: relative; z-index: 1; display: grid; grid-template-rows: calc(var(--q11) * 2 + var(--q2)); grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr); column-gap: var(--q2); align-items: end; margin: calc(var(--q11) * -1) 0 var(--q3); pointer-events: none; } .dr-band > * { pointer-events: auto; }
 .dr-oct { grid-column: 1; justify-self: start; display: flex; flex-direction: column; gap: var(--q2); pointer-events: none !important; }
 .dr-oct button { pointer-events: auto; width: calc(var(--t) * 4); height: var(--q11); border-radius: var(--q3); border: 1px solid var(--line2); background: var(--bg); color: var(--muted); font: italic 500 min(calc(18px * var(--ts)), 22px)/1 var(--display); } .dr-oct button { display: flex; align-items: center; justify-content: center; gap: var(--hair); } .dr-oct svg { width: 13px; height: 13px; flex: none; }
 .dr-oct button { color: var(--text); } .dr-oct button.off { opacity: .35; } #octSeg.na { opacity: .4; } .dr-oct button:not(.off):active { transform: scale(.96); }
@@ -1799,3 +1800,15 @@ b, strong { font-weight: 700; }
 .ask-in > p { margin: 0 0 var(--q3); text-align: center; line-height: 1.45; color: var(--muted); }
 @media (max-height: 480px) { .big .ctype, .ch-types .ctype { padding: var(--q1); font-size: 12px; } .big .ctype i { font-size: 12px; } .ctype > * { max-width: 100%; } }
 .sc-tog { padding: 0; } @media (max-width: 345px) { .sc-tog b, .sc-tog span { font-size: 10px !important; letter-spacing: -.02em; } .refbig .round { width: var(--q9); } .refbig .v { font-size: 38px; } }
+
+.dr-mid { grid-column: 2; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; } .dr-mid .drone-meta { margin: var(--q1) 0 0; white-space: normal; line-height: 1.25; min-height: 0; } .dr-mid .drone-meta span { display: block; white-space: nowrap; } .drone-meta.many { font-size: min(calc(12px * var(--ts)), 3.1vw, 14px); } .dr-mid .wave { height: var(--q11); }
+.dr-band { margin-top: calc(var(--q9) * -1); } .dr-chord.solo > span { display: none; } .dr-chord.solo b { font-size: min(calc(52px * var(--ts)), 68px); line-height: .84; } .dr-chord sub { font: 600 .4em/1 var(--ui); vertical-align: baseline; margin-left: .1em; color: var(--muted); }
+.snd-vol .rng { flex: 1 1 auto; margin-left: var(--q4); }
+@media (max-width: 345px) { .bpm-col { width: calc(var(--t) * 3.75); } .bpm-col span { font-size: 10px; } }
+
+/* not much height for the four buttons: just the pictures */
+@container (max-height: 108px) { .bpm-col span { display: none; } .bpm-col svg { width: 22px; height: 22px; } .bpm-col button { flex-basis: var(--q10); } .bpm-col button + button { margin-top: calc(var(--q1) * -1); } }
+@media (max-height: 720px), (max-width: 345px) { .bpm-col { width: var(--q11); } .tempo-name { max-width: calc(100% - var(--q11) * 2); margin-left: auto; margin-right: auto; font-size: min(calc(16px * var(--ts)), 4.4vw); } .tempo-name em { font-size: 1.1em; white-space: nowrap; } }
+@media (max-width: 345px) { .dr-mid .drone-meta, .dr-mid .drone-meta.many { font-size: 12px; } .dr-band .wave-hint { font-size: 12px; padding: 0; } }
+@media (max-width: 345px) { .dr-band .dr-chord > span { font-size: 11px; } }
+@media (max-width: 345px) { .dr-chord b.long { font-size: 5.8vw; } .dr-chord b.xlong { font-size: 4.4vw; } }

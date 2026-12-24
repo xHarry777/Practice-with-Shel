@@ -1754,3 +1754,16 @@ b, strong { font-weight: 700; }
 .sr-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } #sheet:focus { outline: none; }
 .ax-key { display: flex; flex-wrap: wrap; gap: var(--q2); } .ax-key .status { margin: 0; }
 @media (max-height: 760px) { :root.bigtap .rec-none .shel-re, :root.bigtap .rec-none .buddy { display: none; } :root.bigtap .rec-list .rec-none { flex: none; } }
+/* labels that don't fit on one line wrap instead of being cut off, and a sideways phone gets its chords in one row */
+.sheet .seg button { white-space: normal; line-height: 1.12; text-wrap: balance; } .dp-head .seg button, .sheet .dp-head .seg button { white-space: normal; line-height: 1.05; padding: 0 var(--hair); }
+.sc-tog b, .sc-tog span { max-width: 100%; font-size: min(calc(14px * var(--ts)), 3.6vw); } .sc-tog b { font-size: min(calc(13px * var(--ts)), 3.3vw); }
+#bkAll { white-space: normal; }
+@media (max-width: 380px) { .sheet .seg button { font-size: min(calc(13px * var(--ts)), 3.4vw); } }
+@media (max-width: 300px) { .sheet .seg button { font-size: 3.2vw; padding: 0; } .sheet .srow, .sheet-head { flex-wrap: wrap; } .sc-tog b, .sc-tog span { font-size: 10px; } }
+@media (orientation: landscape) and (max-height: 520px) { .ch-types.big { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(56px, 150px); } .big .ctype { padding: var(--q1) var(--q3); } }
+@media (orientation: landscape) and (max-height: 520px) { .sc-tog b, .sc-tog span { font-size: 13px; } }
+/* practice reminders */
+.nd-ask { text-align: center; padding-top: var(--q2); } .nd-ask .srow { text-align: left; } .nd-pic { position: relative; height: calc(var(--t) * 9); margin: 0 auto var(--q2); max-width: 260px; } .nd-ask > p { margin: var(--q1) 0 var(--q4); } .nd-ask .dpick { margin-bottom: var(--q3); }
+.sheet .dp-head .seg button { font-size: min(calc(13px * var(--ts)), 3.05cqw); } .sheet .dp-inv .seg button { font-size: min(calc(13px * var(--ts)), 14px, 3.1vw); padding: 0; } .dp-inv .tgl { font-size: min(calc(14px * var(--ts)), 3.8vw); padding: 0 var(--q3); }
+@media (orientation: landscape) and (max-height: 520px) { .ch-types.big { grid-auto-rows: minmax(calc(60px * var(--ts)), 150px); } .sc-name b { font-size: 15px; } }
+#ndMore .dpick, .nd-ask .dpick { margin-bottom: var(--q3); } #ndMore .srow { min-height: var(--q12); }

@@ -136,23 +136,19 @@
         <button class="wheel-center" id="wheelCenter" aria-label="Play or stop the drone"><span class="shel-at" id="shelD" aria-hidden="true"></span><span class="wc-name" id="wcName">D</span><span class="wc-q" id="wcQual"></span><span class="wc-play" id="wcPlay">Tap to play</span></button>
       </div>
       <div class="pip-only pip-drone"><b id="pipName"></b><span id="pipSub"></span></div>
-      <button class="wave" id="waveBtn" data-h="wave" aria-label="Play or stop the drone"><canvas id="waveCv" aria-hidden="true"></canvas><span class="wave-hint" id="waveHint">Tap to play</span></button>
+      <div class="dr-band">
+        <div class="dr-oct" id="octSeg" data-h="doct" role="group" aria-label="Add octaves"><button data-v="above" aria-label="Add the octave above"><i>+</i>8va</button><button data-v="below" aria-label="Add the octave below"><i>+</i>8vb</button></div>
+        <button class="wave" id="waveBtn" data-h="wave" aria-label="Play or stop the drone"><canvas id="waveCv" aria-hidden="true"></canvas><span class="wave-hint" id="waveHint">Tap to play</span></button>
+        <button class="dr-chord" id="chordBtn"><b id="chordName">D</b><span><i id="chordKind">Single note</i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></button>
+      </div>
       <div class="drone-meta" id="droneMeta" data-h="dmeta"></div>
       <div class="card drone-card">
+        <div class="row dr-mode"><div class="seg" id="modeSeg" role="group" aria-label="What to play"><button data-v="note">Single note</button><button data-v="chord">Chord</button><button data-v="section">Ensemble</button></div></div>
         <div class="row">
-          <span class="label">Chord</span>
-          <div class="chord-ctl"><button class="single" id="singleBtn" aria-pressed="false">Single</button><button class="pick" id="chordBtn"><span id="chordName">Single note</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></button></div>
+          <span class="label">Sound</span>
+          <div class="chord-ctl"><button class="single" id="balBtn">Balance</button><button class="pick" id="droneSoundBtn"><span id="droneSoundName">Warm</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></button></div>
         </div>
-        <div class="row bal-only">
-          <span class="label">Balance</span>
-          <button class="pick" id="balBtn"><span id="balName">Even</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></button>
-        </div>
-        <div class="row sec-only">
-          <span class="label">String tone</span>
-          <div class="seg" id="toneSeg" style="flex:0 1 220px"><button data-v="natural">Natural</button><button data-v="steady">Steadier</button></div>
-        </div>
-        <p class="note-s ex sec-only" id="toneHelp"></p>
-        <div class="row sec-hide orch-hide">
+        <div class="row">
           <span class="label">Octave</span>
           <div class="stepper">
             <button class="round sm" id="octDown" aria-label="Octave down"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 10h10"/></svg></button>
@@ -160,17 +156,9 @@
             <button class="round sm" id="octUp" aria-label="Octave up"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 10h10M10 5v10"/></svg></button>
           </div>
         </div>
-        <div class="row sec-hide orch-hide" data-h="doct">
-          <span class="label">Add octaves</span>
-          <div class="seg" id="octSeg" style="flex:0 1 240px"><button data-v="off">Off</button><button data-v="below">Below</button><button data-v="above">Above</button><button data-v="both">Both</button></div>
-        </div>
         <div class="row adv-d">
           <span class="label">Tuning</span>
           <div class="seg" id="tuneSeg" style="flex:0 1 240px"><button data-v="pure">Pure</button><button data-v="equal">Equal</button></div>
-        </div>
-        <div class="row sec-hide">
-          <span class="label">Sound</span>
-          <button class="pick" id="droneSoundBtn"><span id="droneSoundName">Warm</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></button>
         </div>
         <div class="row">
           <span class="label vol-l"><span id="droneVolLbl">Volume</span><button class="reset" id="droneVolReset" aria-label="Reset drone volume" title="Reset" hidden></button></span>

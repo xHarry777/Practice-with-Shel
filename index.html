@@ -78,12 +78,12 @@
       <p class="beats-hint" id="barCount" data-h="mhint"></p>
       <div class="bpm-wrap">
         <div class="bpm-col l">
-          <button id="mvBtn" aria-label="Change the picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c1.5-9 6.5-9 8 0 1.5-6.5 5.5-6.5 7.5 0"/><circle cx="8" cy="6" r="2" fill="currentColor" stroke="none"/><path d="M3 20.5h18"/></svg><span>Picture</span></button>
-          <button id="sndBtn" data-h="msound" aria-label="Click sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9.200a4 4 0 0 1 0 5.600M18.200 6.5a7.800 7.800 0 0 1 0 11"/></svg><span id="sndLbl">Sound</span></button>
+          <button id="mvBtn" title="Picture" aria-label="Change the picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c1.5-9 6.5-9 8 0 1.5-6.5 5.5-6.5 7.5 0"/><circle cx="8" cy="6" r="2" fill="currentColor" stroke="none"/><path d="M3 20.5h18"/></svg><span>Picture</span></button>
+          <button id="sndBtn" data-h="msound" title="Click sound" aria-label="Click sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9.200a4 4 0 0 1 0 5.600M18.200 6.5a7.800 7.800 0 0 1 0 11"/></svg><span id="sndLbl">Sound</span></button>
         </div>
         <div class="bpm-col r">
-          <button id="sbOpen" data-h="builder" aria-label="Speed builder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18.5h4v-4h4v-4h4v-4h4"/><path d="M17 3.5l3 3-3 3"/></svg><span>Speed up</span></button>
-          <button id="gapBtn" data-h="mgap" aria-label="Silent bars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="4" height="10" rx="1.2" fill="currentColor"/><rect x="10" y="7" width="4" height="10" rx="1.2" stroke-dasharray="2 2.4"/><rect x="17" y="7" width="4" height="10" rx="1.2" fill="currentColor"/></svg><span id="gapLbl">Silent bars</span></button>
+          <button id="sbOpen" data-h="builder" title="Speed builder" aria-label="Speed builder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18.5h4v-4h4v-4h4v-4h4"/><path d="M17 3.5l3 3-3 3"/></svg><span>Speed up</span></button>
+          <button id="gapBtn" data-h="mgap" title="Silent bars" aria-label="Silent bars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="4" height="10" rx="1.2" fill="currentColor"/><rect x="10" y="7" width="4" height="10" rx="1.2" stroke-dasharray="2 2.4"/><rect x="17" y="7" width="4" height="10" rx="1.2" fill="currentColor"/></svg><span id="gapLbl">Silent bars</span></button>
         </div>
         <div class="bpm" id="bpm">100</div>
         <div class="tempo-name" data-h="tname"><span class="nt" id="beatGlyph"></span><span>BPM ·</span><em id="tempoName">Andante</em></div>
@@ -340,5 +340,7 @@
 <script src="js/nudge.js"></script>
 <script src="js/main.js"></script>
 <script src="js/update.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/coach.js"></script>
 </body>
 </html>

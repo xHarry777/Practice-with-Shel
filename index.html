@@ -137,7 +137,7 @@
       </div>
       <div class="pip-only pip-drone"><b id="pipName"></b><span id="pipSub"></span></div>
       <div class="dr-band">
-        <div class="dr-oct" id="octSeg" data-h="doct" role="group" aria-label="Add octaves"><button data-v="above" aria-label="Add the octave above"><i>+</i>8va</button><button data-v="below" aria-label="Add the octave below"><i>+</i>8vb</button></div>
+        <div class="dr-oct" id="octMove" role="group" aria-label="Octave"><button id="octUp" aria-label="Up an octave">8va<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button><button id="octDown" aria-label="Down an octave">8vb<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></button></div>
         <button class="wave" id="waveBtn" data-h="wave" aria-label="Play or stop the drone"><canvas id="waveCv" aria-hidden="true"></canvas><span class="wave-hint" id="waveHint">Tap to play</span></button>
         <button class="dr-chord" id="chordBtn"><b id="chordName">D</b><span><i id="chordKind">Single note</i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></button>
       </div>
@@ -148,13 +148,9 @@
           <span class="label">Sound</span>
           <div class="chord-ctl"><button class="single" id="balBtn">Balance</button><button class="pick" id="droneSoundBtn"><span id="droneSoundName">Warm</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></button></div>
         </div>
-        <div class="row">
-          <span class="label">Octave</span>
-          <div class="stepper">
-            <button class="round sm" id="octDown" aria-label="Octave down"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 10h10"/></svg></button>
-            <span class="val" id="octVal">4</span>
-            <button class="round sm" id="octUp" aria-label="Octave up"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 10h10M10 5v10"/></svg></button>
-          </div>
+        <div class="row" data-h="doct">
+          <span class="label">Add octaves</span>
+          <div class="seg" id="octSeg" style="flex:0 1 240px"><button data-v="off">Off</button><button data-v="below">Below</button><button data-v="above">Above</button><button data-v="both">Both</button></div>
         </div>
         <div class="row adv-d">
           <span class="label">Tuning</span>
@@ -241,9 +237,11 @@
       <button id="dClear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
     </div>
     <div class="dcats" id="dCats" role="tablist" aria-label="Categories"></div>
+    <div class="st-ret" id="stRet" hidden><button id="stRetGo"></button><button class="icon-btn" id="stRetX" aria-label="Close this set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
     <div class="dlist scroll-y" id="dList"></div>
     <nav class="didx" id="dIdx" aria-label="Jump to letter" hidden></nav>
     <div class="didx-pop" id="dIdxPop" aria-hidden="true" hidden></div>
+    <div class="st-view scroll-y" id="stView" role="region" aria-label="Flashcards and quizzes" hidden></div>
   </section>
 
 </main>

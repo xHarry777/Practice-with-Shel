@@ -1,6 +1,6 @@
 {
-  "name": "Practice with Shel",
-  "short_name": "Shel",
+  "name": "Practice with Shel Beta",
+  "short_name": "Shel Beta",
   "description": "Your musical toolkit: a tuner, metronome, drone, recorder, scales, terms, and practice journal.",
   "start_url": "./",
   "scope": "./",

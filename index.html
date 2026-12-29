@@ -30,6 +30,7 @@
         <div class="shel-at" id="shelT" aria-hidden="true"></div>
         <div class="note idle" id="note"><span id="noteName">A</span><span class="oct" id="noteOct"></span></div>
         <div class="mic-card" id="micCard" hidden>
+          <div class="mic-shel" id="micShel" aria-hidden="true"></div>
           <div class="mic-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
           <h3 id="micTitle">Microphone is off</h3>
           <p id="micText">The tuner needs your mic to hear your instrument.</p>
@@ -57,11 +58,11 @@
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
       </button>
       <button class="chip ref" data-settings aria-label="Reference pitch"><span class="lbl">A4</span><b class="refVal">440</b></button>
-    </div>
     <div class="dlink" id="dLink" data-h="dlink">
       <button class="dl-txt" id="dlPick"><span class="dl-t"><b id="dlTitle">Drone</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span><span id="dlSub"></span></button>
       <div class="dl-mode" id="dlMode" role="group" aria-label="Drone or follow-along tone"><button data-v="drone">Drone</button><button data-v="follow">Follow</button></div>
       <button class="dl-play" id="dlPlay" aria-label="Play the drone"></button>
+    </div>
     </div>
   </section>
 
@@ -225,7 +226,7 @@
     <div class="jr-list scroll-y" id="jScroll">
       <div class="card td-top" id="tdTop">
         <div class="shel-at" id="shelJ" aria-hidden="true"></div>
-        <button class="jr-hats" id="jHats" aria-label="Shel’s closet" title="Shel’s closet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V7.5C7 5.5 9 5 12 5s5 .5 5 2.5V16M3 16.5c2.5 2 15.5 2 18 0M7 12.5c2 1.200 8 1.200 10 0"/></svg></button>
+        <button class="jr-hats" id="jHats" aria-label="Shel’s closet" title="Shel’s closet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V7.5C7 5.5 9 5 12 5s5 .5 5 2.5V16M3 16.5c2.5 2 15.5 2 18 0M7 12.5c2 1.200 8 1.200 10 0"/></svg><span>Closet</span></button>
         <div class="td-n"><div class="ring" id="ring"></div><div class="pdays" id="dayBox"></div><div class="week-line" id="weekLine"></div></div>
         <div class="week" id="week" data-h="week"></div>
         <div class="today-sub" id="todaySub"></div>
@@ -247,7 +248,6 @@
     <header class="top">
       <button class="icon-btn" id="lnBack" aria-label="Back to Learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="title grow" id="lnTitle">Learn</div>
-      <button class="icon-btn" id="studyBtn" aria-label="Flashcards and quizzes"></button>
       <button class="icon-btn" data-settings aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></button>
     </header>
     <div class="dsearch">
@@ -273,7 +273,7 @@
 </div>
 <nav class="tabs">
   <button class="tab" data-tab="tuner" data-h="tab-tuner"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4.2 16.5a8.5 8.5 0 1 1 15.6 0"/><path d="M12 15.5l3.6-6"/><circle cx="12" cy="15.8" r="1.4" fill="currentColor" stroke="none"/></svg></span><span class="tab-label">Tuner</span></button>
-  <button class="tab" data-tab="metro" id="metroTab" data-h="tab-metro"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.3 3.5h5.4l4 17H5.3z"/><path d="M7.4 15.5h9.2"/><path d="M12 15.5l5.5-9"/></svg><i class="live"></i></span><span class="tab-label">Metronome</span></button>
+  <button class="tab" data-tab="metro" id="metroTab" data-h="tab-metro"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.3 3.5h5.4l4 17H5.3z"/><path d="M7.4 15.5h9.2"/><path d="M12 15.5l5.5-9"/></svg><i class="live"></i></span><span class="tab-label">Beat</span></button>
   <button class="tab" data-tab="drone" id="droneTab" data-h="tab-drone"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2.5 12c1.6 0 1.6-6 3.2-6s1.6 12 3.2 12 1.6-12 3.1-12 1.6 12 3.2 12 1.6-12 3.2-12 1.6 6 3.1 6"/></svg><i class="live"></i></span><span class="tab-label">Drone</span></button>
   <button class="tab" data-tab="rec" id="recTab" data-h="tab-rec"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><i class="live"></i></span><span class="tab-label">Studio</span></button>
   <button class="tab" data-tab="terms" data-h="tab-terms"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.8"/><path d="M15.5 15.5L20.5 20.5"/><path d="M10.2 12.6V7.3l2.6.9"/><circle cx="9" cy="12.7" r="1.25" fill="currentColor" stroke="none"/></svg></span><span class="tab-label">Terms</span></button>
@@ -321,6 +321,7 @@
 <script src="js/metro.js"></script>
 <script src="js/drone.js"></script>
 <script src="js/instart.js"></script>
+<script src="js/instlook.js"></script>
 <script src="js/droneview.js"></script>
 <script src="js/rec.js"></script>
 <script src="js/takes.js"></script>

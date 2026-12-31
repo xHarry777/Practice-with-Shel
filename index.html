@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="beta/beta.css">
 </head>
 <body>
+<!-- lights the drone's instruments in the Glass finish. It can't be inside a tab: a hidden page has no colors -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="shine" x="-4%" y="-3%" width="108%" height="106%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="b"/><feSpecularLighting in="b" surfaceScale="4.6" specularConstant="1.1" specularExponent="12" lighting-color="#fff" result="s"><feDistantLight azimuth="250" elevation="48"/></feSpecularLighting><feComponentTransfer in="s" result="e"><feFuncA type="linear" slope="1.25" intercept="-.6"/></feComponentTransfer><feGaussianBlur in="e" stdDeviation=".9" result="f"/><feComposite in="f" in2="SourceAlpha" operator="in" result="i"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="i"/></feMerge></filter></svg>
 <div id="app">
 <main>
 
@@ -171,9 +173,13 @@
           <span class="label">Instrument sound</span>
           <div class="chord-ctl"><button class="single" id="balBtn">Balance</button><button class="pick" id="droneSoundBtn"><span id="droneSoundName">Warm</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></button></div>
         </div>
+        <div class="row" id="toneRow">
+          <span class="label">String tone</span>
+          <div class="seg" id="toneSeg" style="flex:0 1 240px"><button data-v="natural">Natural</button><button data-v="steady">Steadier</button></div>
+        </div>
         <div class="row dr-move" id="octMove" role="group" aria-label="Pitch">
           <span class="label">Pitch</span>
-          <div><button id="octDown" aria-label="Down an octave"><i>8vb</i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></button><button id="semDown" aria-label="Down a half step">−½ step</button><button id="semUp" aria-label="Up a half step">+½ step</button><button id="octUp" aria-label="Up an octave"><i>8va</i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button></div>
+          <div><button id="octDown" aria-label="Down an octave"><i>8vb</i></button><button id="semDown" aria-label="Down a half step">−½ step</button><button id="semUp" aria-label="Up a half step">+½ step</button><button id="octUp" aria-label="Up an octave"><i>8va</i></button></div>
         </div>
         <div class="row" data-h="doct">
           <span class="label">Add octaves</span>
@@ -215,6 +221,7 @@
   <section class="view" id="v-scales" aria-hidden="true"></section>
   <!-- ================= VIBRATO ================= -->
   <section class="view" id="v-vib" aria-hidden="true"></section>
+  <section class="view" id="v-chords" aria-hidden="true"></section>
 
   <!-- ================= JOURNAL ================= -->
   <section class="view" id="v-journal">
@@ -226,21 +233,30 @@
     <div class="jr-list scroll-y" id="jScroll">
       <div class="card td-top" id="tdTop">
         <div class="shel-at" id="shelJ" aria-hidden="true"></div>
-        <button class="jr-hats" id="jHats" aria-label="Shel’s closet" title="Shel’s closet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V7.5C7 5.5 9 5 12 5s5 .5 5 2.5V16M3 16.5c2.5 2 15.5 2 18 0M7 12.5c2 1.200 8 1.200 10 0"/></svg><span>Closet</span></button>
+        <button class="jr-hats" id="jHats" aria-label="Shel’s Dressing Room" title="Shel’s Dressing Room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V7.5C7 5.5 9 5 12 5s5 .5 5 2.5V16M3 16.5c2.5 2 15.5 2 18 0M7 12.5c2 1.200 8 1.200 10 0"/></svg><span>Dressing Room</span></button>
         <div class="td-n"><div class="ring" id="ring"></div><div class="pdays" id="dayBox"></div><div class="week-line" id="weekLine"></div></div>
-        <div class="week" id="week" data-h="week"></div>
+        <div class="week" id="week"></div>
         <div class="today-sub" id="todaySub"></div>
       </div>
       <div class="jdo" id="jDo"></div>
       <div id="nextNote" data-h="nextnote" hidden></div>
-      <div class="card wod2" id="wod" data-h="wordday"></div>
-      <button class="card aw-card" id="awCard" data-h="awards"></button>
-      <div class="card trk" id="trk" data-h="tracker"></div>
-      <div class="jr-tools"><button class="secondary sm" id="logPast">Log practice</button><button class="secondary sm" id="jPlan">Plan ahead</button><button class="secondary sm" id="jExport">Export</button></div>
-      <div id="history"></div>
+      <div class="card wod2" id="wod"></div>
+      <div class="card aw-card" id="awCard"></div>
     </div>
     <div class="play-menu" id="playMenu" role="dialog" aria-label="Ways to play" hidden></div>
     <div class="play-dock"><div class="session" id="session"></div></div>
+  </section>
+
+  <!-- ================= YOUR PRACTICE (the calendar) ================= -->
+  <section class="view" id="v-cal" aria-hidden="true">
+    <header class="top"><button class="icon-btn" id="calBack" aria-label="Back to Today"></button><div class="title grow">Your practice</div><button class="icon-btn" id="calShare" aria-label="Share today’s practice"></button><button class="icon-btn quiet-btn" data-quiet></button></header>
+    <div class="cal-list scroll-y" id="calScroll">
+      <div class="trk" id="trk"></div>
+      <div class="card cal-day" id="calDay"></div>
+      <div id="calSoon"></div>
+      <div id="history" class="jr-list"></div>
+    </div>
+    <div class="tri" id="calBar"><button id="logPast"></button><button id="jPlan"></button><button id="jExport"></button></div>
   </section>
 
   <!-- ================= TERMS ================= -->
@@ -309,9 +325,12 @@
 <script src="js/core.js"></script>
 <script src="js/solo.js"></script>
 <script src="js/shel.js"></script>
+<script src="js/wear.js"></script>
 <script src="js/shelhats.js"></script>
 <script src="js/codes.js"></script>
 <script src="js/shelscenes.js"></script>
+<script src="js/dressing.js"></script>
+<script src="js/sky.js"></script>
 <script src="js/shelapp.js"></script>
 <script src="js/samplemeta.js"></script>
 <script src="js/wavetables.js"></script>
@@ -367,7 +386,11 @@
 <script src="js/coach.js"></script>
 <script src="js/small.js"></script>
 <script src="js/challenge.js"></script>
+<script src="js/pieceinfo.js"></script>
 <script src="js/play.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/today.js"></script>
+<script src="js/chords.js"></script>
 <script src="js/learn.js"></script>
 </body>
 </html>
